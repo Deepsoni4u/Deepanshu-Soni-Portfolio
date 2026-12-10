@@ -405,7 +405,7 @@ export const WHY_WORK_PILLARS: WhyItem[] = [
     title: "Long-Term Support",
     description:
       "Reliable updates, hosting & SSL assistance, website maintenance, and dedicated technical support after launch.",
-    metric: "Up to 90 Days Free",
+    metric: "Life time support",
     iconName: "lifeBuoy",
   },
 ];
