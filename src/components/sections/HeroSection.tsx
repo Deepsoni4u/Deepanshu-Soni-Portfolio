@@ -1,0 +1,222 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowRight, Download, FileText, MapPin, Sparkles } from "lucide-react";
+import HeroCanvasWrapper from "@/components/three/HeroCanvasWrapper";
+import ResumeModal from "@/components/ui/ResumeModal";
+import { CONTACT_INFO, HERO_MARQUEE_TAGS } from "@/data/portfolio";
+
+export default function HeroSection() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  const scrollToContact = () => {
+    const el = document.getElementById("contact");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+    >
+      {/* Ambient radial lighting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/4 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/12 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-20 right-0 h-[480px] w-[480px] rounded-full bg-indigo-600/15 blur-[135px]"
+      />
+      <div aria-hidden="true" className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Hero Copy */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md sm:text-sm"
+            >
+              <span className="inline-flex items-center gap-2 text-emerald-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                {CONTACT_INFO.availability}
+              </span>
+              <span className="text-white/25">|</span>
+              <span className="inline-flex items-center gap-1.5 text-slate-300">
+                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+                {CONTACT_INFO.location}
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="mt-6 font-[family-name:var(--font-jakarta)] text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+            >
+              WordPress &amp; Web Developer Crafting{" "}
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                Fast, Modern &amp; High-Converting
+              </span>{" "}
+              Websites
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+              className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
+            >
+              I&apos;m <strong className="font-semibold text-white">Deepanshu Soni</strong>,
+              a Developer &amp; Designer with{" "}
+              <span className="font-semibold text-cyan-300">3+ years of experience</span>{" "}
+              building high-performing business websites, WooCommerce eCommerce stores,
+              conversion-driven landing pages, and custom CMS solutions.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="mt-8 flex flex-wrap items-center gap-4"
+            >
+              <button
+                type="button"
+                onClick={scrollToContact}
+                className="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_32px_rgba(34,211,238,0.4)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_42px_rgba(34,211,238,0.6)]"
+              >
+                <span>Contact Me</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-white/[0.08]"
+              >
+                <FileText className="h-4 w-4 text-cyan-300" />
+                <span>My Resume</span>
+              </button>
+
+              <a
+                href="/Deepanshu-Soni-CV.pdf"
+                download="Deepanshu-Soni-CV.pdf"
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download CV</span>
+              </a>
+            </motion.div>
+
+            {/* Quick trust metrics + Profile Avatar */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.32 }}
+              className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6"
+            >
+              <div className="flex items-center gap-3 pr-2">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-cyan-400/60 bg-white shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+                  <Image
+                    src="/images/deepanshu-soni.jpg"
+                    alt="Deepanshu Soni"
+                    fill
+                    sizes="48px"
+                    priority
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-white">Deepanshu Soni</p>
+                  <p className="text-[11px] text-cyan-300">WordPress &amp; CMS Dev</p>
+                </div>
+              </div>
+
+              <div className="grid flex-1 grid-cols-3 gap-4 min-w-[230px]">
+                <div>
+                  <p className="font-[family-name:var(--font-jakarta)] text-2xl font-bold text-white sm:text-3xl">
+                    200+
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-400">Happy Clients</p>
+                </div>
+                <div>
+                  <p className="font-[family-name:var(--font-jakarta)] text-2xl font-bold text-cyan-300 sm:text-3xl">
+                    3+ Yrs
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-400">Experience</p>
+                </div>
+                <div>
+                  <p className="font-[family-name:var(--font-jakarta)] text-2xl font-bold text-white sm:text-3xl">
+                    4.7/5
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-400">Client Rating</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Interactive 3D Canvas */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative lg:col-span-5"
+          >
+            <div className="relative mx-auto h-[340px] w-full max-w-[480px] sm:h-[420px] lg:h-[470px]">
+              {/* Subtle glass aura ring behind 3D canvas */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-cyan-500/15 via-indigo-500/10 to-purple-500/15 blur-2xl"
+              />
+              <HeroCanvasWrapper />
+
+              {/* Floating subtle HUD badge */}
+              <div className="pointer-events-none absolute right-2 bottom-4 flex items-center gap-2 rounded-xl border border-white/10 bg-[#0b0e1a]/80 px-3 py-2 text-xs text-slate-300 shadow-lg backdrop-blur-md sm:right-4">
+                <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Interactive 3D · Move cursor</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Animated Marquee / Capability Tags */}
+        <div className="relative mt-14 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] py-3.5 backdrop-blur-md">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#06070b] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#06070b] to-transparent"
+          />
+          <div className="animate-marquee items-center gap-6">
+            {[...HERO_MARQUEE_TAGS, ...HERO_MARQUEE_TAGS].map((tag, idx) => (
+              <span
+                key={`${tag}-${idx}`}
+                className="inline-flex items-center gap-3 px-2 font-mono text-xs font-medium uppercase tracking-widest text-slate-300 sm:text-sm"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <ResumeModal
+        open={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+        onContactClick={scrollToContact}
+      />
+    </section>
+  );
+}
