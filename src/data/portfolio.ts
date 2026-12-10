@@ -458,7 +458,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Advanced SEO setup",
       "Payment gateway",
       "Security & backup",
-      "90 days free support",
+      "Life Time support",
     ],
     ctaLabel: "Get Best Seller",
   },
