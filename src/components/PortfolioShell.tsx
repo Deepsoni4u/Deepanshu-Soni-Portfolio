@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -7,6 +8,7 @@ import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ToolsSection from "@/components/sections/ToolsSection";
 import WorksSection from "@/components/sections/WorksSection";
+import CertificatesSection from "@/components/sections/CertificatesSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import SmartProjectFinder from "@/components/sections/SmartProjectFinder";
 import WhyWorkSection from "@/components/sections/WhyWorkSection";
@@ -32,17 +34,30 @@ export default function PortfolioShell() {
     <div className="relative flex min-h-screen flex-col bg-[#06070b] text-[#f4f6fb]">
       <PageViewTracker />
       <Navbar />
+
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
         <ToolsSection />
         <WorksSection />
+
+        {/* Certificates Section */}
+        <CertificatesSection />
+
         <ServicesSection />
-        <SmartProjectFinder onRequestQuote={(plan, brief) => {
-          setSelectedPlan(plan);
-          setProjectBrief(brief);
-          window.setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 50);
-        }} />
+        <SmartProjectFinder
+          onRequestQuote={(plan, brief) => {
+            setSelectedPlan(plan);
+            setProjectBrief(brief);
+            window.setTimeout(
+              () =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" }),
+              50
+            );
+          }}
+        />
         <WhyWorkSection />
         <PricingSection onSelectPlan={handleSelectPlan} />
         <ReviewsFaqSection />
@@ -52,6 +67,7 @@ export default function PortfolioShell() {
           prefillMessage={projectBrief}
         />
       </main>
+
       <Footer />
       <DeepAIAssistant />
     </div>
