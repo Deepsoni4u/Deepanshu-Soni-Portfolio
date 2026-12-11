@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { CONTACT_INFO, PRICING_TIERS, PROJECTS, SERVICES, TOOLS, FAQS } from "@/data/portfolio";
 
-export const runtime = "nodejs";
 
 const MAX_MESSAGES = 12;
 const MAX_MESSAGE_LENGTH = 1200;
