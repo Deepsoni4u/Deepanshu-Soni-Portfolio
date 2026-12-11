@@ -4,13 +4,21 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Download, Layers, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Download,
+  Layers,
+  X,
+} from "lucide-react";
+
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/portfolio";
+
 import { SectionHeading } from "@/components/ui/Reveal";
 import TiltCard from "@/components/ui/TiltCard";
 
@@ -37,29 +45,52 @@ function mapDatabaseProject(item: DatabaseProject): ProjectItem {
       ? (p[key] as string)
       : fallback;
 
-  const categoryValue = getString("category", "Business Website");
+  const categoryValue = getString(
+    "category",
+    "Business Website"
+  );
 
-  const category = validCategories.includes(categoryValue as ProjectCategory)
+  const category = validCategories.includes(
+    categoryValue as ProjectCategory
+  )
     ? (categoryValue as ProjectCategory)
     : "Business Website";
 
-  const metrics = Array.isArray(p.metrics)
-    ? p.metrics.filter(
-        (m): m is { label: string; value: string } =>
-          typeof m === "object" &&
-          m !== null &&
-          typeof (m as { label?: unknown }).label === "string" &&
-          typeof (m as { value?: unknown }).value === "string"
-      )
-    : [];
+  // Supports both "results" and old "metrics" JSON fields.
+  const rawMetrics = Array.isArray(p.results)
+    ? p.results
+    : Array.isArray(p.metrics)
+      ? p.metrics
+      : [];
 
-  const stack = Array.isArray(p.stack)
-    ? p.stack.filter((v): v is string => typeof v === "string")
-    : ["WordPress", "Web Development"];
+  const metrics = rawMetrics.filter(
+    (m): m is { label: string; value: string } =>
+      typeof m === "object" &&
+      m !== null &&
+      typeof (m as { label?: unknown }).label === "string" &&
+      typeof (m as { value?: unknown }).value === "string"
+  );
+
+  // Supports both "technologies" and old "stack" fields.
+  const stackSource = Array.isArray(p.technologies)
+    ? p.technologies
+    : Array.isArray(p.stack)
+      ? p.stack
+      : [];
+
+  const stack = stackSource.filter(
+    (v): v is string => typeof v === "string"
+  );
 
   const features = Array.isArray(p.features)
-    ? p.features.filter((v): v is string => typeof v === "string")
-    : ["Custom design", "Responsive layout", "Modern development"];
+    ? p.features.filter(
+        (v): v is string => typeof v === "string"
+      )
+    : [
+        "Custom design",
+        "Responsive layout",
+        "Modern development",
+      ];
 
   return {
     id: item.id,
@@ -67,24 +98,39 @@ function mapDatabaseProject(item: DatabaseProject): ProjectItem {
     category,
     year: getString("year", "2026"),
     client: getString("client", "Portfolio Project"),
-    image: getString("image", "/images/projects/business-website.png"),
+    image: getString(
+      "image",
+      "/images/projects/business-website.png"
+    ),
     summary: getString(
       "summary",
-      getString("description", "A project developed by Deepanshu Soni.")
+      getString(
+        "description",
+        "A project developed by Deepanshu Soni."
+      )
     ),
     challenge: getString(
       "challenge",
-      getString("description", "Project requirements and challenges.")
+      getString(
+        "description",
+        "Project requirements and challenges."
+      )
     ),
     outcome: getString(
       "outcome",
-      getString("description", "A custom solution delivered successfully.")
+      getString(
+        "description",
+        "A custom solution delivered successfully."
+      )
     ),
     metrics:
       metrics.length > 0
         ? metrics
         : [{ label: "Project", value: "Completed" }],
-    stack,
+    stack:
+      stack.length > 0
+        ? stack
+        : ["WordPress", "Web Development"],
     accentFrom: getString("accentFrom", "#06b6d4"),
     accentTo: getString("accentTo", "#6366f1"),
     livePreviewTag: getString("livePreviewTag", category),
@@ -94,8 +140,13 @@ function mapDatabaseProject(item: DatabaseProject): ProjectItem {
 }
 
 export default function WorksSection() {
-  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState<
+    "All" | ProjectCategory
+  >("All");
+
+  const [selectedProject, setSelectedProject] =
+    useState<ProjectItem | null>(null);
+
   const [projects, setProjects] = useState<ProjectItem[]>(PROJECTS);
 
   useEffect(() => {
@@ -103,20 +154,28 @@ export default function WorksSection() {
 
     async function loadProjects() {
       try {
-        const response = await fetch("/api/portfolio/projects", {
-          cache: "no-store",
-        });
+        const response = await fetch(
+          "/api/portfolio/projects",
+          {
+            cache: "no-store",
+          }
+        );
 
         if (!response.ok) return;
 
         const result = await response.json();
 
         if (isMounted && Array.isArray(result.data)) {
-          const databaseProjects = result.data.map(mapDatabaseProject);
+          const databaseProjects =
+            result.data.map(mapDatabaseProject);
+
           setProjects([...PROJECTS, ...databaseProjects]);
         }
       } catch (error) {
-        console.error("Unable to load portfolio projects:", error);
+        console.error(
+          "Unable to load portfolio projects:",
+          error
+        );
       }
     }
 
@@ -130,11 +189,15 @@ export default function WorksSection() {
   const filteredProjects =
     activeCategory === "All"
       ? projects
-      : projects.filter((project) => project.category === activeCategory);
+      : projects.filter(
+          (project) => project.category === activeCategory
+        );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
     };
 
     if (selectedProject) {
@@ -150,12 +213,19 @@ export default function WorksSection() {
 
   const scrollToContact = () => {
     setSelectedProject(null);
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+
+    document
+      .getElementById("contact")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="works" className="relative py-20 sm:py-24">
+    <section
+      id="works"
+      className="relative py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
         <SectionHeading
           eyebrow="My Works · 2026 Showcase"
           title="Featured Projects &"
@@ -163,13 +233,15 @@ export default function WorksSection() {
           subtitle="Explore websites and custom WordPress plugins built with WordPress, Elementor, WooCommerce, and PHP. Click any card to inspect full details."
         />
 
+        {/* Category Filters */}
         <div
           role="tablist"
           aria-label="Filter projects by category"
           className="mb-10 flex flex-wrap items-center justify-center gap-2.5"
         >
           {PROJECT_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
+            const isActive =
+              activeCategory === category;
 
             return (
               <button
@@ -177,7 +249,9 @@ export default function WorksSection() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveCategory(category)}
+                onClick={() =>
+                  setActiveCategory(category)
+                }
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                   isActive
                     ? "bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.35)]"
@@ -190,21 +264,37 @@ export default function WorksSection() {
           })}
         </div>
 
-        <motion.div layout className="grid gap-6 md:grid-cols-2">
+        {/* Project Cards */}
+        <motion.div
+          layout
+          className="grid gap-6 md:grid-cols-2"
+        >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{
+                  opacity: 0,
+                  scale: 0.96,
+                }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.95,
+                }}
                 transition={{ duration: 0.3 }}
               >
                 <TiltCard
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() =>
+                    setSelectedProject(project)
+                  }
                   className="flex flex-col justify-between p-6"
                 >
+                  {/* Project Image */}
                   <div className="relative mb-6 overflow-hidden rounded-xl border border-white/12 bg-[#070a13]">
                     <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3.5 py-2">
                       <div className="flex items-center gap-1.5">
@@ -212,6 +302,7 @@ export default function WorksSection() {
                         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/75" />
                         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/75" />
                       </div>
+
                       <span className="rounded-full border border-white/10 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] text-slate-200">
                         {project.livePreviewTag}
                       </span>
@@ -226,6 +317,7 @@ export default function WorksSection() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
+
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b14]/75 via-transparent to-transparent"
@@ -233,11 +325,13 @@ export default function WorksSection() {
                     </div>
                   </div>
 
+                  {/* Project Details */}
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-medium text-cyan-300">
                         {project.category}
                       </span>
+
                       <span className="font-mono text-xs text-slate-400">
                         {project.year}
                       </span>
@@ -251,12 +345,14 @@ export default function WorksSection() {
                       {project.summary}
                     </p>
 
+                    {/* Dynamic Project Results */}
                     <div className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                      {project.metrics.map((metric) => (
-                        <div key={metric.label}>
+                      {project.metrics.map((metric, index) => (
+                        <div key={`${metric.label}-${index}`}>
                           <p className="font-[family-name:var(--font-jakarta)] text-sm font-bold text-white">
                             {metric.value}
                           </p>
+
                           <p className="text-[11px] text-slate-400">
                             {metric.label}
                           </p>
@@ -264,20 +360,26 @@ export default function WorksSection() {
                       ))}
                     </div>
 
+                    {/* Technologies */}
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap gap-1.5">
-                        {project.stack.slice(0, 3).map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-slate-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                        {project.stack
+                          .slice(0, 3)
+                          .map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                            >
+                              {tech}
+                            </span>
+                          ))}
                       </div>
 
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300">
-                        {project.downloadUrl ? "Inspect & Download" : "Preview Case"}
+                        {project.downloadUrl
+                          ? "Inspect & Download"
+                          : "Preview Case"}
+
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -289,6 +391,7 @@ export default function WorksSection() {
         </motion.div>
       </div>
 
+      {/* Project Preview Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -302,18 +405,32 @@ export default function WorksSection() {
             aria-label={selectedProject.title}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 14 }}
+              initial={{
+                opacity: 0,
+                scale: 0.94,
+                y: 18,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                y: 0,
+              }}
+              exit={{
+                opacity: 0,
+                scale: 0.95,
+                y: 14,
+              }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0c101d] p-6 text-slate-200 shadow-2xl sm:p-8"
             >
+              {/* Modal Header */}
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs text-cyan-300">
                     <Layers className="h-3.5 w-3.5" />
-                    {selectedProject.category} · {selectedProject.year}
+                    {selectedProject.category} ·{" "}
+                    {selectedProject.year}
                   </span>
 
                   <h3 className="mt-3 font-[family-name:var(--font-jakarta)] text-2xl font-bold text-white">
@@ -335,6 +452,7 @@ export default function WorksSection() {
                 </button>
               </div>
 
+              {/* Modal Image */}
               <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10">
                 <Image
                   src={selectedProject.image}
@@ -347,40 +465,53 @@ export default function WorksSection() {
               </div>
 
               <div className="mt-6 space-y-5">
+
+                {/* Dynamic Results */}
                 <div className="grid grid-cols-3 gap-3">
-                  {selectedProject.metrics.map((m) => (
+                  {selectedProject.metrics.map((m, index) => (
                     <div
-                      key={m.label}
+                      key={`${m.label}-${index}`}
                       className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center"
                     >
                       <p className="font-[family-name:var(--font-jakarta)] text-lg font-bold text-cyan-300 sm:text-xl">
                         {m.value}
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">{m.label}</p>
+
+                      <p className="mt-1 text-xs text-slate-400">
+                        {m.label}
+                      </p>
                     </div>
                   ))}
                 </div>
 
+                {/* Challenge */}
                 <div>
-                  <h4 className="text-sm font-semibold text-white">Challenge</h4>
+                  <h4 className="text-sm font-semibold text-white">
+                    Challenge
+                  </h4>
+
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                     {selectedProject.challenge}
                   </p>
                 </div>
 
+                {/* Outcome */}
                 <div>
                   <h4 className="text-sm font-semibold text-white">
                     Solution &amp; Outcome
                   </h4>
+
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                     {selectedProject.outcome}
                   </p>
                 </div>
 
+                {/* Features */}
                 <div>
                   <h4 className="mb-2.5 text-sm font-semibold text-white">
                     Key Deliverables
                   </h4>
+
                   <ul className="space-y-2">
                     {selectedProject.features.map((feature) => (
                       <li
@@ -388,14 +519,19 @@ export default function WorksSection() {
                         className="flex items-start gap-2.5 text-sm text-slate-300"
                       >
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
+                {/* Tech Stack */}
                 <div>
-                  <h4 className="mb-2 text-sm font-semibold text-white">Tech Stack</h4>
+                  <h4 className="mb-2 text-sm font-semibold text-white">
+                    Tech Stack
+                  </h4>
+
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.stack.map((tech) => (
                       <span
@@ -408,6 +544,7 @@ export default function WorksSection() {
                   </div>
                 </div>
 
+                {/* Modal Buttons */}
                 <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5">
                   <button
                     type="button"
