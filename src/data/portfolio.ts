@@ -78,17 +78,16 @@ export interface FaqItem {
   answer: string;
 }
 
-
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Works", href: "#works" },
   { label: "Certificates", href: "#certificates" },
   { label: "Services", href: "#services" },
+  { label: "Find Your Solution", href: "#project-finder" },
   { label: "Plans", href: "#plans" },
   { label: "Contact", href: "#contact" },
 ];
-
 
 export const HERO_MARQUEE_TAGS: string[] = [
   "UI/UX Design",
