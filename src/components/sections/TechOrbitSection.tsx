@@ -2,618 +2,242 @@
 
 import React from "react";
 import {
+  ArrowDownRight,
   ArrowUpRight,
   BriefcaseBusiness,
   Cloud,
   Code2,
   Database,
-  Globe,
-  Layers,
+  Globe2,
+  Layers3,
   Mail,
   Server,
   ShoppingCart,
+  Sparkles,
+  Workflow,
 } from "lucide-react";
 
-const technologies = [
+const systems = [
   {
-    id: "frontend",
     number: "01",
-    title: "FRONTEND",
-    subtitle: "User Interface & Experience",
-    description: "Responsive, interactive interfaces built for real users.",
-    tech: ["React", "Next.js", "HTML", "CSS", "Tailwind"],
+    title: "Frontend experience",
+    category: "INTERFACE LAYER",
+    description: "Responsive, accessible interfaces that make every interaction feel effortless.",
+    stack: ["React", "Next.js", "HTML", "CSS", "Tailwind"],
     icon: Code2,
-    position: "node-frontend",
+    color: "mint",
   },
   {
-    id: "backend",
     number: "02",
-    title: "BACKEND",
-    subtitle: "Logic & Application Layer",
-    description: "Application logic, APIs and reliable server workflows.",
-    tech: ["PHP", "Node.js", "REST APIs"],
+    title: "Backend engineering",
+    category: "APPLICATION LAYER",
+    description: "Reliable application logic, APIs and server-side workflows built to scale.",
+    stack: ["PHP", "Node.js", "REST APIs"],
     icon: Server,
-    position: "node-backend",
+    color: "blue",
   },
   {
-    id: "experience",
     number: "03",
-    title: "EXPERIENCE",
-    subtitle: "Professional Development",
-    description: "3+ years of hands-on website development experience.",
-    tech: ["Web Development", "CMS", "E-commerce"],
-    icon: BriefcaseBusiness,
-    position: "node-experience",
-  },
-  {
-    id: "database",
-    number: "04",
-    title: "DATABASE",
-    subtitle: "Data & Storage",
-    description: "Structured data, authentication and application storage.",
-    tech: ["Supabase", "MySQL"],
+    title: "Data & intelligence",
+    category: "DATA LAYER",
+    description: "Structured data, authentication and storage that keep products running smoothly.",
+    stack: ["Supabase", "MySQL"],
     icon: Database,
-    position: "node-database",
+    color: "violet",
   },
   {
-    id: "deployment",
-    number: "05",
-    title: "DEPLOYMENT",
-    subtitle: "Infrastructure & Launch",
-    description: "Moving projects from local development to production.",
-    tech: ["Git", "GitHub", "Vercel", "Hosting"],
-    icon: Cloud,
-    position: "node-deployment",
-  },
-  {
-    id: "commerce",
-    number: "06",
-    title: "CMS & COMMERCE",
-    subtitle: "Websites & Online Stores",
-    description: "Manageable websites and conversion-ready online stores.",
-    tech: ["WordPress", "WooCommerce", "Shopify", "Wix"],
+    number: "04",
+    title: "CMS & commerce",
+    category: "CONTENT LAYER",
+    description: "Manageable websites and online stores designed around real business needs.",
+    stack: ["WordPress", "WooCommerce", "Shopify", "Wix"],
     icon: ShoppingCart,
-    position: "node-commerce",
+    color: "amber",
+  },
+  {
+    number: "05",
+    title: "Deployment & delivery",
+    category: "LAUNCH LAYER",
+    description: "Taking projects from local development to a stable, live production environment.",
+    stack: ["Git", "GitHub", "Vercel", "Hosting"],
+    icon: Cloud,
+    color: "cyan",
+  },
+  {
+    number: "06",
+    title: "Practical experience",
+    category: "DELIVERY MINDSET",
+    description: "3+ years of hands-on experience creating websites, CMS solutions and stores.",
+    stack: ["Web Development", "CMS", "E-commerce"],
+    icon: BriefcaseBusiness,
+    color: "pink",
   },
 ] as const;
 
-function TechnologyNode({ item }: { item: (typeof technologies)[number] }) {
-  const Icon = item.icon;
-
+function HolographicGlobe() {
   return (
-    <article className={`tech-node ${item.position}`}>
-      <div className="node-object" aria-hidden="true">
-        <div className="node-object-face">
-          <Icon size={27} strokeWidth={1.55} />
-        </div>
-        <span className="node-object-index">{item.number}</span>
-        <span className="node-object-side" />
+    <div className="holo-stage" aria-label="Animated holographic globe illustration">
+      <div className="stage-stars" />
+      <div className="stage-grid" />
+      <div className="orbit orbit-one" />
+      <div className="orbit orbit-two" />
+      <div className="orbit orbit-three" />
+      <div className="globe-halo" />
+      <svg className="hero-globe" viewBox="0 0 360 360" role="img" aria-label="Rotating holographic wireframe Earth">
+        <defs>
+          <radialGradient id="earthFill" cx="34%" cy="26%" r="78%">
+            <stop offset="0%" stopColor="#c9ffff" stopOpacity=".38" />
+            <stop offset="45%" stopColor="#36d9f5" stopOpacity=".13" />
+            <stop offset="100%" stopColor="#1675c8" stopOpacity=".025" />
+          </radialGradient>
+          <linearGradient id="earthStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#d7ffff" />
+            <stop offset="50%" stopColor="#69eaff" />
+            <stop offset="100%" stopColor="#728bff" />
+          </linearGradient>
+          <clipPath id="earthClip"><circle cx="180" cy="180" r="127" /></clipPath>
+          <filter id="earthGlow"><feGaussianBlur stdDeviation="3.2" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        </defs>
+        <circle cx="180" cy="180" r="139" fill="none" stroke="#75edff" strokeOpacity=".24" strokeDasharray="2 9" />
+        <circle cx="180" cy="180" r="127" fill="url(#earthFill)" stroke="url(#earthStroke)" strokeWidth="1.6" filter="url(#earthGlow)" />
+        <g clipPath="url(#earthClip)" className="earth-rotation">
+          <g fill="none" stroke="#8df3ff" strokeWidth="1" opacity=".72">
+            <ellipse cx="180" cy="180" rx="37" ry="127" />
+            <ellipse cx="180" cy="180" rx="76" ry="127" />
+            <ellipse cx="180" cy="180" rx="108" ry="127" />
+            <ellipse cx="180" cy="180" rx="127" ry="43" />
+            <ellipse cx="180" cy="180" rx="127" ry="82" />
+            <path d="M53 180H307 M64 124H296 M64 236H296 M91 82H269 M91 278H269" opacity=".55" />
+          </g>
+          <g fill="#9df8ff" fillOpacity=".18" stroke="#b4fbff" strokeWidth="1.1" className="earth-continents">
+            <path d="M93 91l18-13 19 4 11 13-7 13-19 5-8 17-17-5-10-17z M145 67l20-12 24 8 11 18-9 15-18 2-8 17-17-8-10-18z M204 89l17-9 24 8 8 16-12 12-4 20-17 7-13-16-13-8z M112 151l15-9 19 5 9 18-11 13-5 24-16 9-15-17 1-23z M177 151l18-12 21 7 11 17-8 17-1 24-19 13-16-13-1-27-12-10z M231 205l16-8 17 12 5 18-15 15-17-5-12-15z M126 238l17-8 18 8 8 19-15 15-19-5-12-14z" />
+          </g>
+          <path d="M55 162 Q180 130 305 162" fill="none" stroke="#e5ffff" strokeWidth="2" opacity=".75" className="earth-scan" />
+          <path d="M65 214 Q180 240 295 214" fill="none" stroke="#78eaff" strokeWidth="1" opacity=".6" />
+          <g fill="#e4ffff" filter="url(#earthGlow)">
+            <circle cx="113" cy="117" r="2.4" /><circle cx="223" cy="132" r="2" /><circle cx="191" cy="222" r="2.2" /><circle cx="260" cy="190" r="2" /><circle cx="143" cy="264" r="1.8" />
+          </g>
+        </g>
+        <circle cx="180" cy="180" r="127" fill="none" stroke="#b7ffff" strokeWidth="1.5" opacity=".85" />
+        <circle cx="180" cy="180" r="145" fill="none" stroke="#67eaff" strokeWidth=".8" strokeDasharray="3 11" opacity=".65" />
+      </svg>
+      <div className="beam-cone" />
+      <div className="projector">
+        <span className="projector-light" />
+        <span className="projector-rim" />
+        <span className="projector-core" />
       </div>
-
-      <div className="node-card">
-        <div className="node-card-top">
-          <span className="node-category">{item.title}</span>
-          <span className="node-status"><i /> ACTIVE</span>
-        </div>
-        <h3>{item.subtitle}</h3>
-        <p>{item.description}</p>
-        <div className="node-tech-list">
-          {item.tech.map((tech) => <span key={tech}>{tech}</span>)}
-        </div>
-      </div>
-    </article>
+      <div className="projector-shadow" />
+      <div className="stage-coordinate coord-a">LAT 28.67° N</div>
+      <div className="stage-coordinate coord-b">LONG 77.43° E</div>
+      <div className="stage-coordinate coord-c">SYSTEM ONLINE <i /></div>
+    </div>
   );
 }
 
 export default function TechOrbitSection() {
   return (
-    <section id="technology" className="tech-universe" aria-labelledby="tech-title">
+    <section id="technology" className="tech-showcase" aria-labelledby="tech-showcase-title">
       <style>{`
-        .tech-universe {
-          --tech-cyan: #82fff3;
-          --tech-muted: #81909f;
-          position: relative;
-          isolation: isolate;
-          overflow: hidden;
-          padding: clamp(76px, 8vw, 112px) 24px 34px;
-          color: #f4f7ff;
-          background:
-            radial-gradient(ellipse at 50% 43%, rgba(24, 108, 116, .19), transparent 38%),
-            radial-gradient(ellipse at 14% 72%, rgba(76, 74, 164, .10), transparent 31%),
-            #05070c;
-        }
-        .tech-universe::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          opacity: .43;
-          pointer-events: none;
-          background-image:
-            radial-gradient(1px 1px at 10% 20%, #c7ffff 98%, transparent),
-            radial-gradient(1px 1px at 30% 70%, #8ca9c9 98%, transparent),
-            radial-gradient(1px 1px at 70% 15%, #d5ffff 98%, transparent),
-            radial-gradient(1px 1px at 90% 60%, #8ca9c9 98%, transparent),
-            radial-gradient(1px 1px at 50% 90%, #c7ffff 98%, transparent);
-          background-size: 190px 170px, 230px 220px, 260px 190px, 210px 250px, 280px 210px;
-        }
-        .tech-universe::after {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          top: 19%;
-          left: 50%;
-          width: min(720px, 90vw);
-          aspect-ratio: 1;
-          border: 1px solid rgba(114,255,240,.055);
-          border-radius: 50%;
-          transform: translateX(-50%);
-          box-shadow: 0 0 120px rgba(72,220,222,.055), inset 0 0 100px rgba(72,220,222,.025);
-          pointer-events: none;
-        }
-        .tech-heading {
-          position: relative;
-          z-index: 2;
-          max-width: 850px;
-          margin: 0 auto;
-          text-align: center;
-        }
-        .tech-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          padding: 8px 14px;
-          border: 1px solid rgba(114,255,240,.2);
-          border-radius: 3px;
-          color: var(--tech-cyan);
-          background: rgba(114,255,240,.045);
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 2.3px;
-        }
-        .tech-eyebrow i {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: var(--tech-cyan);
-          box-shadow: 0 0 12px var(--tech-cyan);
-          animation: techPulse 2s ease-in-out infinite;
-        }
-        .tech-heading h2 {
-          margin: 22px 0 13px;
-          font-size: clamp(35px, 5vw, 62px);
-          line-height: 1.08;
-          font-weight: 800;
-          letter-spacing: -2.6px;
-        }
-        .tech-heading h2 strong {
-          background: linear-gradient(100deg, #83fff1, #8d9fff 56%, #bd9aff);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-        .tech-heading p {
-          max-width: 590px;
-          margin: 0 auto;
-          color: #8993a7;
-          font-size: 13px;
-          line-height: 1.8;
-        }
-        .tech-map {
-          position: relative;
-          width: min(1160px, 100%);
-          height: 690px;
-          margin: 24px auto 0;
-          perspective: 1400px;
-        }
-        .tech-circuit {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          overflow: visible;
-          pointer-events: none;
-        }
-        .circuit-base, .circuit-glow {
-          fill: none;
-          stroke-linecap: square;
-          stroke-linejoin: bevel;
-        }
-        .circuit-base { stroke: rgba(91,219,217,.30); stroke-width: 1.35; }
-        .circuit-glow {
-          stroke: rgba(145,255,245,.92);
-          stroke-width: 1.55;
-          stroke-dasharray: 3 13;
-          filter: drop-shadow(0 0 5px rgba(114,255,240,.8));
-          animation: circuitFlow 8s linear infinite;
-        }
-        .circuit-node { fill: #a4fff8; filter: drop-shadow(0 0 6px #72fff0); }
-        .circuit-particle {
-          fill: #e2fffc;
-          filter: drop-shadow(0 0 5px #72fff0) drop-shadow(0 0 10px #72fff0);
-        }
-        .tech-core {
-          position: absolute;
-          z-index: 5;
-          top: 49%;
-          left: 50%;
-          width: 270px;
-          text-align: center;
-          transform: translate(-50%, -50%);
-          pointer-events: none;
-        }
-        .core-platform-wrap {
-          position: relative;
-          width: 250px;
-          height: 232px;
-          margin: 0 auto 2px;
-          display: grid;
-          place-items: start center;
-          filter: drop-shadow(0 0 22px rgba(76,224,255,.2));
-        }
-        .holo-beam {
-          position: absolute;
-          z-index: 0;
-          left: 50%;
-          top: 104px;
-          width: 156px;
-          height: 104px;
-          transform: translateX(-50%);
-          background: linear-gradient(to top, rgba(71,232,255,.22), rgba(71,232,255,.08) 48%, transparent);
-          clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-          filter: blur(5px);
-          animation: beamPulse 3s ease-in-out infinite;
-        }
-        .holo-globe {
-          position: absolute;
-          z-index: 2;
-          top: 0;
-          left: 50%;
-          width: 176px;
-          height: 176px;
-          transform: translateX(-50%);
-          overflow: visible;
-          filter: drop-shadow(0 0 8px rgba(91,236,255,.9)) drop-shadow(0 0 24px rgba(45,191,255,.48));
-          animation: globeHover 5s ease-in-out infinite;
-        }
-        .holo-globe .globe-shell { fill: rgba(20,174,220,.055); stroke: rgba(137,248,255,.95); stroke-width: 1.15; }
-        .holo-globe .globe-grid { fill: none; stroke: rgba(117,236,255,.66); stroke-width: .8; }
-        .holo-globe .globe-grid-soft { fill: none; stroke: rgba(117,236,255,.3); stroke-width: .65; }
-        .holo-globe .globe-land { fill: rgba(112,232,255,.2); stroke: rgba(159,250,255,.82); stroke-width: .75; }
-        .holo-globe .globe-scan { stroke: #e0ffff; stroke-width: 1.2; opacity: .7; filter: drop-shadow(0 0 4px #75efff); }
-        .holo-globe .globe-spin { transform-origin: 88px 88px; animation: globeSpin 18s linear infinite; }
-        .holo-globe .globe-pulse { transform-origin: 88px 88px; animation: globePulse 3.4s ease-in-out infinite; }
-        .projector-base {
-          position: absolute;
-          z-index: 3;
-          left: 50%;
-          bottom: 4px;
-          width: 116px;
-          height: 34px;
-          transform: translateX(-50%);
-          border: 1px solid rgba(126,246,255,.8);
-          border-radius: 50%;
-          background: radial-gradient(ellipse at 50% 22%, #b8ffff 0%, #39d9f4 13%, #11647b 34%, #071923 69%, #030910 100%);
-          box-shadow: 0 7px 0 #06121c, 0 11px 20px rgba(0,0,0,.65), 0 0 24px rgba(54,220,255,.65), inset 0 2px 7px rgba(205,255,255,.8);
-        }
-        .projector-base::before {
-          content: "";
-          position: absolute;
-          inset: 5px 13px 11px;
-          border: 1px solid rgba(173,255,255,.55);
-          border-radius: 50%;
-          box-shadow: 0 0 12px rgba(106,238,255,.6);
-        }
-        .projector-base::after {
-          content: "";
-          position: absolute;
-          left: 50%;
-          top: -5px;
-          width: 36px;
-          height: 10px;
-          transform: translateX(-50%);
-          border-radius: 50%;
-          background: #a8ffff;
-          box-shadow: 0 0 12px #67edff, 0 0 28px #38cfff;
-        }
-        .projector-rings {
-          position: absolute;
-          z-index: 1;
-          left: 50%;
-          bottom: 7px;
-          width: 170px;
-          height: 34px;
-          transform: translateX(-50%);
-          border: 1px solid rgba(101,234,255,.55);
-          border-radius: 50%;
-          animation: projectorRipple 3s ease-out infinite;
-        }
-        .projector-rings.ring-two { animation-delay: 1.5s; }
-        .core-label {
-          color: #f2ffff;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 2px;
-          white-space: nowrap;
-          text-shadow: 0 0 12px rgba(114,255,240,.35);
-        }
-        .core-caption {
-          margin-top: 6px;
-          color: #728d9a;
-          font-size: 8px;
-          letter-spacing: 2px;
-        }
-        .tech-node {
-          position: absolute;
-          z-index: 3;
-          width: 250px;
-          transform-style: preserve-3d;
-        }
-        .node-frontend { top: 1%; left: 3%; }
-        .node-backend { top: 1%; right: 3%; }
-        .node-experience { top: 39%; left: 0; }
-        .node-database { top: 39%; right: 0; }
-        .node-deployment { bottom: 0; left: 12%; }
-        .node-commerce { bottom: 0; right: 12%; }
-        .node-object {
-          position: relative;
-          width: 76px;
-          height: 65px;
-          margin: 0 auto 13px;
-          transform: perspective(650px) rotateX(13deg) rotateY(-15deg);
-          transform-style: preserve-3d;
-          animation: objectFloat 5s ease-in-out infinite;
-        }
-        .tech-node:nth-of-type(2) .node-object { animation-delay: -.8s; }
-        .tech-node:nth-of-type(3) .node-object { animation-delay: -1.6s; }
-        .tech-node:nth-of-type(4) .node-object { animation-delay: -2.4s; }
-        .tech-node:nth-of-type(5) .node-object { animation-delay: -3.2s; }
-        .tech-node:nth-of-type(6) .node-object { animation-delay: -4s; }
-        .node-object-face {
-          position: absolute;
-          inset: 0;
-          display: grid;
-          place-items: center;
-          color: #aafff7;
-          border: 1px solid rgba(135,255,246,.75);
-          background: linear-gradient(145deg, rgba(37,86,96,.98), rgba(6,16,27,.99));
-          clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
-          filter: drop-shadow(0 0 12px rgba(114,255,240,.3));
-          box-shadow: inset 0 0 18px rgba(114,255,240,.17);
-        }
-        .node-object-face svg { filter: drop-shadow(0 0 8px rgba(114,255,240,.75)); }
-        .node-object-index {
-          position: absolute;
-          right: 10px;
-          bottom: 9px;
-          z-index: 2;
-          color: rgba(190,255,250,.65);
-          font-size: 7px;
-        }
-        .node-object-side {
-          position: absolute;
-          left: 10px;
-          right: 10px;
-          bottom: -7px;
-          height: 8px;
-          background: linear-gradient(90deg, #102b32, #27636a, #10232e);
-          transform: skewX(-35deg);
-          opacity: .85;
-        }
-        .node-card {
-          padding: 15px 15px 14px;
-          border: 1px solid rgba(137,172,194,.2);
-          border-radius: 5px;
-          background: linear-gradient(145deg, rgba(18,30,43,.96), rgba(5,10,18,.97));
-          box-shadow: 0 17px 38px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.055), 0 0 22px rgba(83,230,220,.045);
-          transform: perspective(1100px) rotateX(3deg) rotateY(-2deg) translateZ(4px);
-          transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-        }
-        .tech-node:hover .node-card {
-          transform: perspective(1100px) rotateX(0) rotateY(0) translateY(-5px) translateZ(12px);
-          border-color: rgba(114,255,240,.62);
-          box-shadow: 0 24px 46px rgba(0,0,0,.48), 0 0 28px rgba(114,255,240,.12);
-        }
-        .node-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .node-category { color: #83e9e2; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
-        .node-status { display: inline-flex; align-items: center; gap: 5px; color: #718491; font-size: 7px; letter-spacing: 1px; }
-        .node-status i { width: 5px; height: 5px; border-radius: 50%; background: #68edc2; box-shadow: 0 0 7px #68edc2; }
-        .node-card h3 { margin: 10px 0 5px; color: #e8f1fa; font-size: 13px; font-weight: 700; }
-        .node-card p { min-height: 32px; margin: 0; color: #8491a3; font-size: 10px; line-height: 1.6; }
-        .node-tech-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
-        .node-tech-list span { padding: 4px 6px; border: 1px solid rgba(114,255,240,.14); border-radius: 2px; color: #a7c6d0; background: rgba(114,255,240,.045); font-size: 8px; line-height: 1.3; }
-        .tech-bottom {
-          position: relative;
-          z-index: 2;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 18px;
-          width: min(1160px, 100%);
-          margin: 0 auto;
-          padding-top: 18px;
-          border-top: 1px solid rgba(151,177,198,.13);
-        }
-        .tech-bottom-label { display: inline-flex; align-items: center; gap: 7px; color: #718092; font-size: 8px; letter-spacing: 1.7px; font-weight: 700; white-space: nowrap; }
-        .tech-bottom-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
-        .tech-bottom-links a { display: inline-flex; align-items: center; gap: 6px; color: #a3afbd; font-size: 10px; text-decoration: none; transition: color .2s ease; }
-        .tech-bottom-links a:hover { color: var(--tech-cyan); }
-        .tech-bottom-links svg { width: 13px; height: 13px; }
-        .tech-bottom-note { color: #5e6b7b; font-size: 8px; letter-spacing: .4px; text-align: right; }
-        @keyframes circuitFlow { to { stroke-dashoffset: -192; } }
-        @keyframes globeSpin { to { transform: rotate(360deg); } }
-        @keyframes globeHover { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-        @keyframes globePulse { 0%,100% { opacity: .78; } 50% { opacity: 1; } }
-        @keyframes beamPulse { 0%,100% { opacity: .55; transform: translateX(-50%) scaleX(.88); } 50% { opacity: 1; transform: translateX(-50%) scaleX(1.08); } }
-        @keyframes projectorRipple { 0% { opacity: .75; transform: translateX(-50%) scale(.72); } 100% { opacity: 0; transform: translateX(-50%) scale(1.35); } }
-        @keyframes objectFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-        @keyframes techPulse { 50% { opacity: .35; } }
-
-        @media (max-width: 1050px) and (min-width: 701px) {
-          .tech-map { height: 760px; }
-          .tech-node { width: 220px; }
-          .node-frontend { left: 1%; }
-          .node-backend { right: 1%; }
-          .node-experience { top: 39%; left: 0; }
-          .node-database { top: 39%; right: 0; }
-          .node-deployment { left: 7%; }
-          .node-commerce { right: 7%; }
-          .tech-core { top: 49%; }
-        }
-        @media (max-width: 700px) {
-          .tech-universe { padding: 72px 17px 36px; }
-          .tech-heading h2 { letter-spacing: -1.5px; }
-          .tech-heading p { max-width: 480px; font-size: 12px; }
-          .tech-map {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px 12px;
-            height: auto;
-            margin-top: 38px;
-            perspective: none;
-          }
-          .tech-circuit { display: none; }
-          .tech-core {
-            position: relative;
-            top: auto;
-            left: auto;
-            grid-column: 1 / -1;
-            width: 100%;
-            margin: 0 auto 7px;
-            transform: none;
-          }
-          .core-platform-wrap { width: 220px; height: 205px; }
-          .holo-globe { width: 150px; height: 150px; }
-          .holo-beam { top: 88px; height: 94px; width: 135px; }
-          .projector-base { width: 100px; height: 30px; }
-          .projector-rings { width: 145px; }
-          .tech-node { position: relative; inset: auto; width: 100%; min-width: 0; }
-          .node-object { width: 62px; height: 54px; margin-bottom: 10px; animation: none; }
-          .node-card { padding: 12px 10px; transform: none; }
-          .node-card h3 { font-size: 12px; }
-          .node-card p { min-height: 48px; font-size: 10px; }
-          .node-category { font-size: 8px; letter-spacing: 1px; }
-          .node-status { font-size: 6px; }
-          .node-tech-list { gap: 4px; }
-          .node-tech-list span { padding: 4px 5px; font-size: 7px; }
-          .tech-node:hover .node-card { transform: translateY(-3px); }
-          .tech-bottom { flex-direction: column; align-items: flex-start; margin-top: 30px; }
-          .tech-bottom-note { text-align: left; }
-        }
-        @media (max-width: 390px) {
-          .tech-map { grid-template-columns: 1fr; gap: 17px; }
-          .tech-core { grid-column: 1; }
-          .tech-node { max-width: 330px; margin: 0 auto; }
-          .node-object { margin-bottom: 8px; }
-          .node-card p { min-height: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .tech-universe *, .tech-universe *::before, .tech-universe *::after {
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important;
-            scroll-behavior: auto !important;
-            transition-duration: .01ms !important;
-          }
-        }
+        .tech-showcase{--aqua:#8af9ef;--muted:#91a0b4;position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,9vw,124px) 24px 82px;color:#f5f8ff;background:#05070d}
+        .tech-showcase:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.42;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#d7ffff 98%,transparent),radial-gradient(1px 1px at 76% 27%,#9ecbff 98%,transparent),radial-gradient(1px 1px at 38% 78%,#b7ffff 98%,transparent),radial-gradient(1px 1px at 91% 83%,#a6c7ff 98%,transparent);background-size:230px 210px,270px 240px,310px 270px,250px 230px}
+        .tech-showcase:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 74% 22%,rgba(26,131,160,.17),transparent 34%),radial-gradient(ellipse at 18% 68%,rgba(93,67,174,.10),transparent 32%);pointer-events:none}
+        .showcase-shell{width:min(1180px,100%);margin:0 auto}
+        .showcase-hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);align-items:center;gap:34px;min-height:570px}
+        .showcase-copy{position:relative;z-index:2;padding:20px 0}
+        .showcase-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(138,249,239,.22);border-radius:99px;background:rgba(138,249,239,.055);color:var(--aqua);font-size:9px;font-weight:800;letter-spacing:2px}
+        .showcase-kicker i{width:6px;height:6px;border-radius:50%;background:#83fff1;box-shadow:0 0 12px #83fff1;animation:showPulse 1.8s infinite}
+        .showcase-copy h2{max-width:650px;margin:24px 0 18px;font-size:clamp(42px,5.3vw,70px);font-weight:850;line-height:.99;letter-spacing:-3.8px}
+        .showcase-copy h2 span{display:block;background:linear-gradient(100deg,#8affef 0%,#82b9ff 52%,#b49aff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+        .showcase-copy>p{max-width:480px;margin:0;color:#98a5b6;font-size:14px;line-height:1.9}
+        .showcase-actions{display:flex;align-items:center;gap:13px;margin-top:30px}
+        .showcase-primary,.showcase-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:0 17px;border-radius:7px;font-size:11px;font-weight:750;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+        .showcase-primary{color:#061016;background:linear-gradient(100deg,#91fff1,#80baff);box-shadow:0 8px 28px rgba(86,228,235,.17)}
+        .showcase-secondary{border:1px solid rgba(172,198,220,.2);color:#c6d1df;background:rgba(255,255,255,.025)}
+        .showcase-primary:hover,.showcase-secondary:hover{transform:translateY(-3px)}
+        .showcase-secondary:hover{border-color:rgba(138,249,239,.55)}
+        .showcase-proof{display:flex;flex-wrap:wrap;gap:22px;margin-top:37px;padding-top:22px;border-top:1px solid rgba(157,186,209,.13)}
+        .proof-item strong{display:block;color:#effcff;font-size:20px;letter-spacing:-.6px}
+        .proof-item span{display:block;margin-top:4px;color:#738397;font-size:9px;letter-spacing:1.1px;text-transform:uppercase}
+        .holo-stage{position:relative;min-height:540px;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+        .stage-stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1px 1px at 17% 23%,#d7ffff 98%,transparent),radial-gradient(1px 1px at 82% 18%,#a4dfff 98%,transparent),radial-gradient(1px 1px at 72% 72%,#d7ffff 98%,transparent),radial-gradient(1px 1px at 25% 75%,#b2e8ff 98%,transparent);background-size:170px 150px,210px 190px,230px 200px,190px 170px;pointer-events:none}
+        .stage-grid{position:absolute;left:5%;right:5%;bottom:8%;height:35%;opacity:.34;background-image:linear-gradient(rgba(89,225,242,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(89,225,242,.17) 1px,transparent 1px);background-size:34px 24px;transform:perspective(270px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(to top,black,transparent 92%)}
+        .globe-halo{position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(37,193,239,.10);filter:blur(58px);animation:haloBreathe 4s ease-in-out infinite}
+        .hero-globe{position:relative;z-index:3;width:min(390px,82%);overflow:visible;filter:drop-shadow(0 0 10px rgba(97,235,255,.75)) drop-shadow(0 0 38px rgba(37,175,255,.33));animation:heroGlobeFloat 5s ease-in-out infinite}
+        .earth-rotation{transform-origin:180px 180px;animation:earthRotate 24s linear infinite}.earth-continents{animation:earthLand 12s ease-in-out infinite alternate}.earth-scan{animation:scanTravel 4s ease-in-out infinite alternate}
+        .orbit{position:absolute;z-index:2;left:50%;top:48%;width:440px;height:150px;border:1px solid rgba(112,239,255,.35);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 17px rgba(77,222,255,.09),inset 0 0 15px rgba(77,222,255,.06)}
+        .orbit-two{width:470px;height:180px;transform:translate(-50%,-50%) rotate(54deg);border-color:rgba(147,157,255,.25);animation:orbitTurn 18s linear infinite}.orbit-three{width:390px;height:125px;transform:translate(-50%,-50%) rotate(88deg);border-style:dashed;border-color:rgba(112,239,255,.24);animation:orbitTurn 28s linear infinite reverse}
+        .beam-cone{position:absolute;z-index:1;left:50%;top:57%;width:210px;height:145px;transform:translateX(-50%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(to bottom,rgba(105,239,255,.17),rgba(105,239,255,.025));filter:blur(8px);animation:beamBreathe 3s ease-in-out infinite}
+        .projector{position:absolute;z-index:4;left:50%;top:78%;width:138px;height:49px;transform:translateX(-50%);border:1px solid rgba(147,249,255,.75);border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#baffff 0%,#3bdcf5 12%,#12637b 35%,#091b29 68%,#030911 100%);box-shadow:0 9px 0 #06121d,0 15px 28px rgba(0,0,0,.65),0 0 32px rgba(54,220,255,.48),inset 0 2px 8px rgba(205,255,255,.65)}
+        .projector-light{position:absolute;left:50%;top:-5px;width:46px;height:13px;transform:translateX(-50%);border-radius:50%;background:#d5ffff;box-shadow:0 0 14px #67edff,0 0 35px #38cfff}.projector-rim{position:absolute;inset:7px 17px 13px;border:1px solid rgba(173,255,255,.5);border-radius:50%}.projector-core{position:absolute;left:50%;top:14px;width:17px;height:8px;transform:translateX(-50%);border-radius:50%;background:#e7ffff;box-shadow:0 0 12px #a4faff}
+        .projector-shadow{position:absolute;z-index:0;left:50%;top:84%;width:220px;height:30px;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.65);filter:blur(14px)}
+        .stage-coordinate{position:absolute;z-index:5;color:#7f9aaa;font-size:8px;font-weight:750;letter-spacing:1.6px}.coord-a{top:17%;left:4%}.coord-b{top:22%;right:3%}.coord-c{right:5%;bottom:14%;display:flex;align-items:center;gap:7px}.coord-c i{width:6px;height:6px;border-radius:50%;background:#78ffd4;box-shadow:0 0 10px #78ffd4}
+        .system-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:42px 0 22px;padding-top:28px;border-top:1px solid rgba(157,186,209,.13)}
+        .system-heading small{display:block;margin-bottom:10px;color:var(--aqua);font-size:9px;font-weight:800;letter-spacing:2.2px}.system-heading h3{margin:0;color:#f1f6ff;font-size:clamp(25px,3vw,36px);font-weight:800;letter-spacing:-1.4px}.system-heading p{max-width:390px;margin:0;color:#7f8da0;font-size:11px;line-height:1.8;text-align:right}
+        .system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+        .system-card{--accent:#8af9ef;position:relative;min-height:218px;overflow:hidden;padding:20px;border:1px solid rgba(145,177,201,.15);border-radius:12px;background:linear-gradient(145deg,rgba(18,29,44,.84),rgba(7,12,21,.9));box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .35s,border-color .35s,background .35s,box-shadow .35s}
+        .system-card:before{content:"";position:absolute;top:0;left:18px;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 15px var(--accent);opacity:.8}
+        .system-card:after{content:"";position:absolute;right:-50px;top:-65px;width:150px;height:150px;border-radius:50%;background:var(--accent);opacity:.055;filter:blur(35px);transition:opacity .35s}
+        .system-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:linear-gradient(145deg,rgba(22,39,56,.95),rgba(7,13,23,.96));box-shadow:0 20px 45px rgba(0,0,0,.28),0 0 28px color-mix(in srgb,var(--accent) 9%,transparent)}.system-card:hover:after{opacity:.13}
+        .system-card.mint{--accent:#86fff0}.system-card.blue{--accent:#7ebaff}.system-card.violet{--accent:#b19aff}.system-card.amber{--accent:#ffc98b}.system-card.cyan{--accent:#77e9ff}.system-card.pink{--accent:#f4a8e5}
+        .system-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-bottom:21px}.system-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:10px;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 10%,transparent)}.system-number{color:#66788c;font-size:10px;font-weight:800;letter-spacing:1.5px}.system-card small{position:relative;z-index:1;color:var(--accent);font-size:8px;font-weight:800;letter-spacing:1.6px}.system-card h4{position:relative;z-index:1;margin:7px 0 8px;color:#f1f6ff;font-size:16px;font-weight:750;letter-spacing:-.35px}.system-card p{position:relative;z-index:1;max-width:340px;min-height:38px;margin:0;color:#8998aa;font-size:11px;line-height:1.7}.system-stack{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.system-stack span{padding:5px 8px;border:1px solid rgba(155,190,210,.13);border-radius:5px;color:#aab9c8;background:rgba(255,255,255,.025);font-size:9px}
+        .tech-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:25px;padding-top:19px;border-top:1px solid rgba(157,186,209,.13)}.tech-footer-label{display:flex;align-items:center;gap:8px;color:#728398;font-size:8px;font-weight:800;letter-spacing:1.7px}.tech-footer-links{display:flex;gap:18px;flex-wrap:wrap}.tech-footer-links a{display:inline-flex;align-items:center;gap:6px;color:#aab7c7;font-size:10px;text-decoration:none;transition:color .2s}.tech-footer-links a:hover{color:var(--aqua)}.tech-footer-note{color:#59697b;font-size:8px;letter-spacing:.7px;text-align:right}
+        @keyframes showPulse{50%{opacity:.35}}@keyframes haloBreathe{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}@keyframes heroGlobeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes earthRotate{to{transform:rotate(360deg)}}@keyframes earthLand{from{opacity:.6}to{opacity:1}}@keyframes scanTravel{from{transform:translateY(-20px);opacity:.15}to{transform:translateY(25px);opacity:.85}}@keyframes orbitTurn{to{rotate:360deg}}@keyframes beamBreathe{0%,100%{opacity:.55;scale:.9 1}50%{opacity:1;scale:1.08 1}} 
+        @media(max-width:900px){.showcase-hero{grid-template-columns:1fr 1fr;gap:10px;min-height:490px}.showcase-copy h2{font-size:clamp(38px,5.2vw,55px)}.holo-stage{min-height:460px}.orbit{width:360px;height:130px}.orbit-two{width:390px;height:155px}.system-card{padding:17px;min-height:225px}}
+        @media(max-width:680px){.tech-showcase{padding:70px 17px 55px}.showcase-hero{grid-template-columns:1fr;gap:0;min-height:0}.showcase-copy{padding:5px 0 0}.showcase-copy h2{max-width:520px;font-size:clamp(43px,11vw,61px);letter-spacing:-2.8px}.showcase-copy>p{font-size:13px}.showcase-proof{margin-top:24px;padding-top:17px;gap:25px}.proof-item strong{font-size:18px}.holo-stage{min-height:420px;margin-top:8px}.hero-globe{width:min(340px,78%)}.orbit{width:min(390px,98%);height:125px}.orbit-two{width:min(420px,104%);height:150px}.orbit-three{width:min(350px,88%);height:110px}.projector{top:79%;width:120px}.beam-cone{top:57%;height:130px}.coord-a{top:12%;left:2%}.coord-b{top:18%;right:1%}.coord-c{bottom:11%;right:2%}.system-heading{display:block;margin-top:25px}.system-heading p{margin-top:10px;text-align:left}.system-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.system-card{min-height:230px;padding:14px}.system-card-top{margin-bottom:16px}.system-card h4{font-size:14px}.system-card p{font-size:10px;min-height:57px}.system-stack span{font-size:8px;padding:4px 6px}.tech-footer{align-items:flex-start;flex-direction:column}.tech-footer-note{text-align:left}}
+        @media(max-width:390px){.showcase-actions{flex-wrap:wrap}.showcase-primary,.showcase-secondary{min-height:42px;padding:0 13px}.holo-stage{min-height:360px}.system-grid{grid-template-columns:1fr}.system-card{min-height:0}.system-card p{min-height:0}.system-card-top{margin-bottom:12px}.stage-coordinate{font-size:7px}}
+        @media(prefers-reduced-motion:reduce){.tech-showcase *, .tech-showcase *:before,.tech-showcase *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
       `}</style>
 
-      <div className="tech-heading">
-        <div className="tech-eyebrow"><i /> INSIDE MY DEVELOPMENT WORLD</div>
-        <h2 id="tech-title">How I Build <strong>Digital Experiences.</strong></h2>
-        <p>
-          Every great website is powered by a connected system. Explore the
-          technologies, tools and development layers that bring my digital
-          projects to life.
-        </p>
-      </div>
-
-      <div className="tech-map">
-        <svg className="tech-circuit" viewBox="0 0 1160 690" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <filter id="techCircuitGlow"><feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-          </defs>
-          <g className="circuit-base">
-            <path id="circuit-frontend" d="M580 345 L520 285 L430 285 L430 160 L175 160 L175 100" />
-            <path id="circuit-backend" d="M580 345 L640 285 L730 285 L730 160 L985 160 L985 100" />
-            <path id="circuit-experience" d="M580 345 L455 345 L340 345 L255 405 L125 405" />
-            <path id="circuit-database" d="M580 345 L705 345 L820 345 L905 405 L1035 405" />
-            <path id="circuit-deployment" d="M580 345 L510 415 L510 525 L400 525 L310 590 L190 590" />
-            <path id="circuit-commerce" d="M580 345 L650 415 L650 525 L760 525 L850 590 L970 590" />
-          </g>
-          <g className="circuit-glow" filter="url(#techCircuitGlow)">
-            <use href="#circuit-frontend" /><use href="#circuit-backend" />
-            <use href="#circuit-experience" /><use href="#circuit-database" />
-            <use href="#circuit-deployment" /><use href="#circuit-commerce" />
-          </g>
-          {[[430,285],[730,285],[340,345],[820,345],[510,525],[650,525],[175,160],[985,160],[125,405],[1035,405],[190,590],[970,590]].map(([x,y], index) => (
-            <circle className="circuit-node" key={index} cx={x} cy={y} r="3" />
-          ))}
-          <circle className="circuit-particle" r="3">
-            <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#circuit-frontend" /></animateMotion>
-          </circle>
-          <circle className="circuit-particle" r="3">
-            <animateMotion dur="5.8s" begin="-2s" repeatCount="indefinite"><mpath href="#circuit-backend" /></animateMotion>
-          </circle>
-          <circle className="circuit-particle" r="3">
-            <animateMotion dur="6.2s" begin="-1.5s" repeatCount="indefinite"><mpath href="#circuit-commerce" /></animateMotion>
-          </circle>
-          <circle className="circuit-particle" r="3">
-            <animateMotion dur="5.5s" begin="-3s" repeatCount="indefinite"><mpath href="#circuit-experience" /></animateMotion>
-          </circle>
-        </svg>
-
-        <div className="tech-core">
-          <div className="core-platform-wrap" aria-label="Animated holographic globe projector">
-            <div className="holo-beam" />
-            <svg className="holo-globe" viewBox="0 0 176 176" role="img" aria-label="Animated wireframe globe">
-              <defs>
-                <clipPath id="holo-globe-clip"><circle cx="88" cy="88" r="64" /></clipPath>
-                <radialGradient id="holo-globe-fill" cx="38%" cy="28%" r="75%">
-                  <stop offset="0%" stopColor="#8ff8ff" stopOpacity=".24" />
-                  <stop offset="65%" stopColor="#1bb8e8" stopOpacity=".07" />
-                  <stop offset="100%" stopColor="#0b6d9c" stopOpacity=".02" />
-                </radialGradient>
-              </defs>
-              <circle className="globe-pulse" cx="88" cy="88" r="70" fill="none" stroke="rgba(105,239,255,.24)" strokeWidth=".8" strokeDasharray="2 5" />
-              <circle className="globe-shell" cx="88" cy="88" r="64" fill="url(#holo-globe-fill)" />
-              <g clipPath="url(#holo-globe-clip)">
-                <g className="globe-spin">
-                  <ellipse className="globe-grid" cx="88" cy="88" rx="25" ry="64" />
-                  <ellipse className="globe-grid" cx="88" cy="88" rx="47" ry="64" />
-                  <ellipse className="globe-grid-soft" cx="88" cy="88" rx="61" ry="64" />
-                  <ellipse className="globe-grid" cx="88" cy="88" rx="64" ry="22" />
-                  <ellipse className="globe-grid" cx="88" cy="88" rx="64" ry="43" />
-                  <path className="globe-grid-soft" d="M24 88H152 M31 56H145 M31 120H145" />
-                  <path className="globe-land" d="M48 48l9-9 13 3 6 9-5 8-11 2-4 10-9-4-5-11z M88 38l12-7 15 5 5 11-8 8-2 13-9 5-7-8-10-4 2-12z M99 91l13-8 13 5 5 13-8 8-3 15-12 7-9-11 2-13-7-7z M53 105l10-7 12 5 4 10-7 9-10-3-8-7z" />
-                </g>
-                <path className="globe-scan" d="M25 74 Q88 62 151 74" />
-                <path d="M26 108 Q88 119 150 108" fill="none" stroke="rgba(104,235,255,.3)" strokeWidth=".8" />
-              </g>
-              <circle cx="88" cy="88" r="64" fill="none" stroke="#a8fbff" strokeOpacity=".9" strokeWidth="1.1" />
-              <circle cx="88" cy="88" r="68" fill="none" stroke="rgba(100,232,255,.42)" strokeWidth=".7" strokeDasharray="3 5" />
-            </svg>
-            <div className="projector-rings" />
-            <div className="projector-rings ring-two" />
-            <div className="projector-base" />
+      <div className="showcase-shell">
+        <div className="showcase-hero">
+          <div className="showcase-copy">
+            <div className="showcase-kicker"><i /> MY DIGITAL ENGINEERING UNIVERSE</div>
+            <h2 id="tech-showcase-title">Ideas into <span>Digital Reality.</span></h2>
+            <p>
+              I bring design, development and technology together to build meaningful digital experiences — from the first line of code to a live product.
+            </p>
+            <div className="showcase-actions">
+              <a className="showcase-primary" href="#tech-systems">Explore my tech stack <ArrowDownRight size={15} /></a>
+              <a className="showcase-secondary" href="mailto:hello@deepanshusoni.in">Let&apos;s build together <ArrowUpRight size={14} /></a>
+            </div>
+            <div className="showcase-proof">
+              <div className="proof-item"><strong>3+ Years</strong><span>Hands-on experience</span></div>
+              <div className="proof-item"><strong>Full Stack</strong><span>End-to-end workflow</span></div>
+              <div className="proof-item"><strong>06 Layers</strong><span>Connected expertise</span></div>
+            </div>
           </div>
-          <div className="core-label">DEEPANSHU SONI</div>
-          <div className="core-caption">DEVELOPER CORE / 2026</div>
+          <HolographicGlobe />
         </div>
 
-        {technologies.map((item) => <TechnologyNode key={item.id} item={item} />)}
-      </div>
-
-      <div className="tech-bottom">
-        <div className="tech-bottom-label"><Layers size={13} /> CONNECT WITH MY WORK</div>
-        <div className="tech-bottom-links">
-          <a href="https://www.linkedin.com/in/deepsoni4u/" target="_blank" rel="noopener noreferrer">
-            <Globe /> LinkedIn <ArrowUpRight />
-          </a>
-          <a href="mailto:hello@deepanshusoni.in">
-            <Mail /> Email <ArrowUpRight />
-          </a>
+        <div id="tech-systems" className="system-heading">
+          <div><small><Sparkles size={12} style={{display:"inline",marginRight:7}} />THE SYSTEM BEHIND THE EXPERIENCE</small><h3>One connected ecosystem.</h3></div>
+          <p>Every layer has a role. Together, they turn an idea into a complete, reliable digital product.</p>
         </div>
-        <div className="tech-bottom-note">DESIGNED & DEVELOPED WITH PRECISION.</div>
+
+        <div className="system-grid">
+          {systems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article className={`system-card ${item.color}`} key={item.number}>
+                <div className="system-card-top"><div className="system-icon"><Icon size={19} strokeWidth={1.7} /></div><span className="system-number">{item.number} / 06</span></div>
+                <small>{item.category}</small>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+                <div className="system-stack">{item.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="tech-footer">
+          <div className="tech-footer-label"><Layers3 size={14} /> BUILT WITH PURPOSE · ENGINEERED WITH CARE</div>
+          <div className="tech-footer-links">
+            <a href="https://www.linkedin.com/in/deepsoni4u/" target="_blank" rel="noopener noreferrer"><Globe2 size={13} /> LinkedIn <ArrowUpRight size={11} /></a>
+            <a href="mailto:hello@deepanshusoni.in"><Mail size={13} /> Email <ArrowUpRight size={11} /></a>
+          </div>
+          <div className="tech-footer-note">DESIGNED & DEVELOPED BY DEEPANSHU SONI</div>
+        </div>
       </div>
     </section>
   );
