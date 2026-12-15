@@ -322,6 +322,17 @@ export default function WorksSection() {
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b14]/75 via-transparent to-transparent"
                       />
+
+                      {/* Lightweight glass-shard hover treatment */}
+                      <div aria-hidden="true" className="glass-shatter pointer-events-none absolute inset-0 overflow-hidden">
+                        <span className="glass-shard glass-shard-1" />
+                        <span className="glass-shard glass-shard-2" />
+                        <span className="glass-shard glass-shard-3" />
+                        <span className="glass-shard glass-shard-4" />
+                        <span className="glass-shard glass-shard-5" />
+                        <span className="glass-shard glass-shard-6" />
+                        <span className="glass-shatter-flash" />
+                      </div>
                     </div>
                   </div>
 
