@@ -817,6 +817,210 @@ export default function TechOrbitSection() {
         @media (prefers-reduced-motion: reduce) {
           .node-visual { animation: none !important; }
         }
+
+        /* ===== FINAL ISOMETRIC DEPTH & NETWORK POLISH ===== */
+        .tech-map {
+          perspective: 1600px;
+          transform-style: preserve-3d;
+        }
+
+        .tech-circuit {
+          z-index: 1;
+          overflow: visible;
+        }
+
+        .circuit-base {
+          stroke: rgba(105, 232, 225, .34);
+          stroke-width: 1.7;
+          stroke-linecap: square;
+          stroke-linejoin: bevel;
+        }
+
+        .circuit-glow {
+          stroke: #9afff4;
+          stroke-width: 1.8;
+          stroke-dasharray: 3 15;
+          stroke-linecap: round;
+          filter: drop-shadow(0 0 5px rgba(114,255,240,.95));
+          animation: circuitFlow 5s linear infinite;
+        }
+
+        .circuit-dot {
+          fill: #b5fff9;
+          filter: drop-shadow(0 0 5px #72fff0) drop-shadow(0 0 12px rgba(114,255,240,.65));
+        }
+
+        .tech-node {
+          z-index: 3;
+          transform-style: preserve-3d;
+        }
+
+        .node-visual {
+          transform: perspective(750px) rotateX(17deg) rotateY(-18deg) translateZ(18px);
+          border: 1px solid rgba(151,255,248,.72);
+          background:
+            linear-gradient(145deg, rgba(47,105,113,.98), rgba(8,24,34,.98) 62%, rgba(4,12,22,.99));
+          box-shadow:
+            7px 8px 0 rgba(10,35,43,.95),
+            12px 14px 0 rgba(4,14,24,.82),
+            0 0 25px rgba(114,255,240,.22),
+            inset 0 0 20px rgba(114,255,240,.19);
+          animation: nodeHover 5.5s ease-in-out infinite;
+          transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .node-visual::before {
+          inset: 8px;
+          border: 1px solid rgba(180,255,250,.38);
+        }
+
+        .node-visual::after {
+          content: "";
+          position: absolute;
+          inset: auto 12px -7px 12px;
+          height: 7px;
+          background: linear-gradient(90deg, rgba(6,24,32,.95), rgba(68,160,163,.8), rgba(6,24,32,.95));
+          transform: skewX(-35deg);
+          opacity: .9;
+          pointer-events: none;
+        }
+
+        .tech-node:nth-of-type(2) .node-visual { animation-delay: -.8s; }
+        .tech-node:nth-of-type(3) .node-visual { animation-delay: -1.6s; }
+        .tech-node:nth-of-type(4) .node-visual { animation-delay: -2.4s; }
+        .tech-node:nth-of-type(5) .node-visual { animation-delay: -3.2s; }
+        .tech-node:nth-of-type(6) .node-visual { animation-delay: -4s; }
+
+        .tech-node:hover .node-visual {
+          animation-play-state: paused;
+          transform: perspective(750px) rotateX(5deg) rotateY(-6deg) translateY(-9px) translateZ(28px) scale(1.06);
+          box-shadow:
+            9px 11px 0 rgba(10,35,43,.95),
+            15px 18px 0 rgba(4,14,24,.82),
+            0 0 38px rgba(114,255,240,.42),
+            inset 0 0 22px rgba(114,255,240,.24);
+        }
+
+        .node-card {
+          position: relative;
+          overflow: hidden;
+          transform: perspective(1200px) rotateX(5deg) rotateY(-3deg) translateZ(8px);
+          border-color: rgba(114,255,240,.28);
+          background:
+            linear-gradient(145deg, rgba(19,42,54,.97), rgba(5,11,20,.985));
+          box-shadow:
+            0 20px 42px rgba(0,0,0,.46),
+            5px 6px 0 rgba(4,14,23,.55),
+            inset 0 1px rgba(255,255,255,.075),
+            0 0 22px rgba(83,230,220,.06);
+        }
+
+        .node-card::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -65%;
+          width: 45%;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, #a6fff8, transparent);
+          box-shadow: 0 0 12px #72fff0;
+          animation: cardScan 6s ease-in-out infinite;
+          pointer-events: none;
+        }
+
+        .node-card:hover {
+          transform: perspective(1200px) rotateX(0) rotateY(0) translateY(-7px) translateZ(18px);
+          border-color: rgba(114,255,240,.72);
+          box-shadow:
+            0 26px 48px rgba(0,0,0,.52),
+            0 0 30px rgba(114,255,240,.15),
+            inset 0 1px rgba(255,255,255,.09);
+        }
+
+        .core-platform {
+          width: 116px;
+          height: 116px;
+          border: 2px solid rgba(151,255,248,.96);
+          background:
+            linear-gradient(145deg, #276d72 0%, #12343e 48%, #081824 100%);
+          box-shadow:
+            0 0 22px rgba(114,255,240,.78),
+            0 0 72px rgba(114,255,240,.34),
+            10px 10px 0 rgba(5,26,35,.96),
+            17px 17px 0 rgba(3,13,23,.78),
+            inset 0 0 25px rgba(114,255,240,.32);
+        }
+
+        .core-platform::before {
+          inset: 13px;
+          border: 1px solid rgba(190,255,250,.82);
+        }
+
+        .core-platform::after {
+          inset: -19px;
+          border: 1px dashed rgba(114,255,240,.55);
+        }
+
+        .core-platform svg {
+          width: 44px;
+          height: 44px;
+        }
+
+        .tech-core {
+          filter: drop-shadow(0 0 22px rgba(114,255,240,.2));
+        }
+
+        .node-connector-dot {
+          z-index: 4;
+          background: #b5fff9;
+          box-shadow:
+            0 0 9px #72fff0,
+            0 0 20px rgba(114,255,240,.9),
+            0 0 34px rgba(114,255,240,.45);
+        }
+
+        .tech-universe::after {
+          width: 760px;
+          height: 760px;
+          border-color: rgba(114,255,240,.075);
+          box-shadow:
+            0 0 130px rgba(72,220,222,.075),
+            inset 0 0 120px rgba(72,220,222,.045);
+        }
+
+        @keyframes cardScan {
+          0%, 15% { left: -65%; opacity: 0; }
+          30% { opacity: .8; }
+          65%, 100% { left: 125%; opacity: 0; }
+        }
+
+        @keyframes nodeHover {
+          0%, 100% { translate: 0 0; }
+          50% { translate: 0 -6px; }
+        }
+
+        @media (max-width: 900px) {
+          .node-visual { animation: none; }
+          .node-card { transform: none; }
+        }
+
+        @media (max-width: 600px) {
+          .node-visual {
+            transform: perspective(500px) rotateX(9deg) rotateY(-9deg);
+            animation: none;
+          }
+          .node-card { transform: none; }
+          .core-platform { width: 88px; height: 88px; }
+          .node-connector-dot { display: none; }
+          .node-visual::after { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .node-visual,
+          .node-card::before {
+            animation: none !important;
+          }
+        }
       `}</style>
 
       <div className="tech-heading">
