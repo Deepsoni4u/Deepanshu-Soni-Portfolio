@@ -156,3 +156,51 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .project-photo-trail__stamp { animation: none; opacity: 0; }
 }
+
+
+/* Hero animated waves: decorative, low-cost transforms only. */
+.hero-wave-layer { height: clamp(90px, 16vw, 190px); opacity: .72; }
+.hero-wave { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.hero-wave path { stroke-width: 1.5; }
+.hero-wave-one path { fill: rgba(34, 211, 238, .075); stroke: rgba(34, 211, 238, .28); animation: hero-wave-drift 13s ease-in-out infinite alternate; }
+.hero-wave-two path { fill: rgba(99, 102, 241, .075); stroke: rgba(129, 140, 248, .25); animation: hero-wave-drift 17s ease-in-out infinite alternate-reverse; }
+@keyframes hero-wave-drift { from { transform: translate3d(-1.5%, 3px, 0) scaleY(.96); } to { transform: translate3d(1.5%, -5px, 0) scaleY(1.04); } }
+
+/* Glass shards reveal on hover/focus for pointer devices. */
+.glass-shatter { opacity: 0; transition: opacity 180ms ease; }
+.glass-shard { position: absolute; display: block; inset: -15%; border: 1px solid rgba(207, 250, 254, .52); background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(34,211,238,.035) 48%, rgba(255,255,255,.12)); backdrop-filter: blur(1px); clip-path: polygon(50% 0, 100% 30%, 78% 100%, 12% 82%, 0 24%); opacity: 0; transform: translate3d(0,0,0) rotate(0) scale(.82); transition: transform 520ms cubic-bezier(.2,.75,.25,1), opacity 220ms ease; }
+.glass-shard-1 { clip-path: polygon(0 0, 54% 0, 42% 48%, 0 62%); }
+.glass-shard-2 { clip-path: polygon(54% 0, 100% 0, 100% 48%, 42% 48%); }
+.glass-shard-3 { clip-path: polygon(0 62%, 42% 48%, 52% 100%, 0 100%); }
+.glass-shard-4 { clip-path: polygon(42% 48%, 100% 48%, 100% 100%, 52% 100%); }
+.glass-shard-5 { clip-path: polygon(22% 8%, 68% 0, 52% 42%, 34% 55%); }
+.glass-shard-6 { clip-path: polygon(68% 0, 100% 10%, 82% 58%, 52% 42%); }
+.glass-shatter-flash { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.32) 48%, transparent 68%); opacity: 0; transform: translateX(-100%); }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .glass-shatter, .group:focus-within .glass-shatter { opacity: 1; }
+  .group:hover .glass-shard, .group:focus-within .glass-shard { opacity: .82; }
+  .group:hover .glass-shard-1 { transform: translate(-5px,-7px) rotate(-5deg); }
+  .group:hover .glass-shard-2 { transform: translate(7px,-5px) rotate(4deg); }
+  .group:hover .glass-shard-3 { transform: translate(-6px,7px) rotate(3deg); }
+  .group:hover .glass-shard-4 { transform: translate(6px,6px) rotate(-4deg); }
+  .group:hover .glass-shard-5 { transform: translate(-10px,-3px) rotate(-8deg); }
+  .group:hover .glass-shard-6 { transform: translate(9px,4px) rotate(7deg); }
+  .group:hover .glass-shatter-flash { opacity: 1; animation: glass-light-sweep 700ms ease-out; }
+}
+@keyframes glass-light-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* Scroll reveal: content stays visible when JS/observer is unavailable. */
+.scroll-reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+  .scroll-reveal.scroll-reveal-visible { opacity: 1; transform: translate3d(0,0,0); }
+}
+@media (max-width: 640px) {
+  .hero-wave-layer { height: 100px; opacity: .55; }
+  .glass-shatter { display: none; }
+  .scroll-reveal { transform: translate3d(0,12px,0); transition-duration: 420ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave path, .glass-shard, .glass-shatter-flash, .project-photo-trail__stamp { animation: none !important; transition: none !important; }
+  .scroll-reveal { opacity: 1 !important; transform: none !important; }
+}
