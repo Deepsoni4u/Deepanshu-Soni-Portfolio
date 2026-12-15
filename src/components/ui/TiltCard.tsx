@@ -20,7 +20,7 @@ export default function TiltCard({
   maxTilt = 8,
   onClick,
 }: TiltCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLButtonElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50 });
 
@@ -37,7 +37,7 @@ export default function TiltCard({
     springConfig
   );
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -57,20 +57,28 @@ export default function TiltCard({
 
   return (
     <div style={{ perspective: "1100px" }} className="h-full">
-      <motion.div
+      <motion.button
+        type="button"
         ref={cardRef}
         onMouseEnter={() => setIsHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={onClick}
+        aria-label={onClick ? "Open project details" : undefined}
         style={{
+          display: "block",
+          width: "100%",
+          textAlign: "left",
+          padding: 0,
+          color: "inherit",
+          font: "inherit",
           rotateX,
           rotateY,
           transformStyle: "preserve-3d",
         }}
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2 }}
-        className={`group relative h-full overflow-hidden rounded-2xl border backdrop-blur-xl transition-colors duration-300 ${
+        className={`group relative h-full appearance-none overflow-hidden rounded-2xl border backdrop-blur-xl transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06070b] ${
           highlighted
             ? "border-cyan-400/50 bg-gradient-to-b from-[#131a30]/90 via-[#0d1222]/85 to-[#090c17]/90 shadow-[0_0_50px_rgba(34,211,238,0.16)]"
             : "border-white/10 bg-gradient-to-b from-[#121626]/75 to-[#0a0c15]/75 hover:border-cyan-400/35"
@@ -93,7 +101,7 @@ export default function TiltCard({
         />
 
         <div className="relative z-10 h-full">{children}</div>
-      </motion.div>
+      </motion.button>
     </div>
   );
 }
