@@ -74,7 +74,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+      className="relative w-full min-w-0 max-w-full overflow-x-clip overflow-y-hidden pt-28 pb-12 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
     >
       {/* Ambient radial lighting */}
       <div
@@ -87,10 +87,10 @@ export default function HeroSection() {
       />
       <div aria-hidden="true" className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="relative mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid w-full min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Hero Copy */}
-          <div className="lg:col-span-7">
+          <div className="w-full min-w-0 max-w-full lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,7 +115,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
-              className="mt-6 font-[family-name:var(--font-jakarta)] text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+              className="mt-6 font-[family-name:var(--font-jakarta)] text-[clamp(2rem,8.5vw,3rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-white [overflow-wrap:anywhere] sm:text-5xl lg:text-[3.5rem]"
             >
               WordPress &amp; Web Developer Crafting{" "}
               <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
@@ -128,7 +128,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
+              className="mt-5 w-full min-w-0 max-w-2xl break-words text-[15px] leading-relaxed text-slate-300 sm:mt-6 sm:text-lg"
             >
               I&apos;m <strong className="font-semibold text-white">Deepanshu Soni</strong>,
               a Developer &amp; Designer with{" "}
@@ -142,7 +142,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24 }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-7 flex w-full min-w-0 flex-wrap items-center gap-3 sm:mt-8 sm:gap-4"
             >
               <button
                 type="button"
@@ -177,7 +177,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.32 }}
-              className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6"
+              className="mt-8 flex w-full min-w-0 flex-wrap items-center gap-5 border-t border-white/10 pt-6 sm:mt-10 sm:gap-6"
             >
               <div className="flex items-center gap-3 pr-2">
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-cyan-400/60 bg-white shadow-[0_0_20px_rgba(34,211,238,0.3)]">
@@ -196,7 +196,7 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <div className="grid flex-1 grid-cols-3 gap-4 min-w-[230px]">
+              <div className="grid w-full min-w-0 flex-1 grid-cols-3 gap-2 sm:min-w-[230px] sm:gap-4">
                 <div>
                   <p className="font-[family-name:var(--font-jakarta)] text-2xl font-bold text-white sm:text-3xl">
                     200+
@@ -224,9 +224,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative lg:col-span-5"
+            className="relative w-full min-w-0 max-w-full lg:col-span-5"
           >
-            <div className="relative mx-auto h-[390px] w-full max-w-[560px] overflow-hidden rounded-[2rem] sm:h-[470px] lg:h-[500px]">
+            <div className="relative mx-auto mt-2 h-[320px] w-full min-w-0 max-w-[560px] overflow-hidden rounded-2xl sm:mt-0 sm:h-[470px] sm:rounded-[2rem] lg:h-[500px]">
               {/* Technical grid and ambient glow */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[2rem] opacity-70"
                 style={{ backgroundImage: "linear-gradient(rgba(100,116,139,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(100,116,139,.16) 1px, transparent 1px)", backgroundSize: "52px 52px", maskImage: "linear-gradient(to bottom, black 45%, transparent 100%)" }}
@@ -291,7 +291,7 @@ export default function HeroSection() {
         </div>
 
         {/* Animated Marquee / Capability Tags */}
-        <div className="relative mt-14 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] py-3.5 backdrop-blur-md">
+        <div className="relative mt-10 w-full min-w-0 max-w-full overflow-hidden rounded-2xl sm:mt-14 border border-white/10 bg-white/[0.025] py-3.5 backdrop-blur-md">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#06070b] to-transparent"
