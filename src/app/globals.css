@@ -92,6 +92,33 @@ body {
   animation: float-slow 5s ease-in-out infinite;
 }
 
+
+/* Soft cyan/indigo animated waves for the hero background. */
+.hero-wave-layer {
+  height: clamp(110px, 19vw, 230px);
+  opacity: 0.48;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 42%);
+}
+.hero-wave {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 100%;
+  fill: rgba(34, 211, 238, 0.075);
+  animation: hero-wave-drift 22s linear infinite;
+}
+.hero-wave-two {
+  width: 200%;
+  fill: rgba(99, 102, 241, 0.09);
+  animation-duration: 30s;
+  animation-direction: reverse;
+  opacity: 0.8;
+}
+@keyframes hero-wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -112,9 +139,11 @@ body {
     scroll-behavior: auto;
   }
   .animate-marquee,
-  .animate-float-slow {
+  .animate-float-slow,
+  .hero-wave {
     animation: none;
   }
+  .hero-wave-layer { opacity: 0.22; }
 }
 
 /* Print optimization for Resume modal */
