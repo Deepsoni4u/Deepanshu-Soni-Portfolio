@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-40 w-full max-w-full transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled ? "py-3" : "py-4"
       }`}
     >
@@ -38,7 +38,7 @@ export default function Navbar() {
       <div className="mx-auto w-full min-w-0 max-w-7xl px-3 sm:px-6 lg:px-8">
         <nav
           aria-label="Primary navigation"
-          className={`flex min-w-0 w-full items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 transition-all duration-300 sm:px-6 ${
+          className={`flex min-w-0 items-center justify-between rounded-2xl border px-3 py-2.5 transition-all duration-300 sm:px-6 ${
             scrolled
               ? "border-white/12 bg-[#0b0e1a]/85 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
               : "border-white/8 bg-[#0b0e1a]/55 backdrop-blur-md"
@@ -47,13 +47,13 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href="/#home"
-            className="group flex min-w-0 items-center gap-2.5 text-white focus:outline-none"
+            className="group flex min-w-0 items-center gap-2 text-white focus:outline-none"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 font-[family-name:var(--font-jakarta)] text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.45)] transition-transform duration-300 group-hover:scale-105">
               DS
             </span>
             <div className="min-w-0 leading-tight">
-              <span className="block truncate font-[family-name:var(--font-jakarta)] text-sm font-bold tracking-tight text-white sm:text-base">
+              <span className="block truncate font-[family-name:var(--font-jakarta)] text-[13px] font-bold tracking-tight text-white sm:text-base">
                 Deepanshu Soni
               </span>
               <span className="block font-mono text-[10px] uppercase tracking-wider text-cyan-300/80">
