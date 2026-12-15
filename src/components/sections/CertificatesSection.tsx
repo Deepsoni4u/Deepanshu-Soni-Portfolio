@@ -18,6 +18,7 @@ type Certificate = {
     description?: string;
     issuer?: string;
     date?: string;
+    expiry_date?: string;
     credential_id?: string;
     file_url?: string;
     certificate_url?: string;
@@ -34,12 +35,13 @@ export default function CertificatesSection() {
 
     async function loadCertificates() {
       try {
-        const res = await fetch(
-          "/api/portfolio/certificates",
-          { cache: "no-store" }
-        );
+        const res = await fetch("/api/portfolio/certificates", {
+          cache: "no-store",
+        });
 
-        if (!res.ok) return;
+        if (!res.ok) {
+          throw new Error("Unable to load certificates");
+        }
 
         const result = await res.json();
 
@@ -70,7 +72,6 @@ export default function CertificatesSection() {
       className="relative overflow-hidden py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
         <SectionHeading
           eyebrow="Achievements & Recognition"
           title="My Professional"
@@ -87,15 +88,21 @@ export default function CertificatesSection() {
             {certificates.map((certificate, index) => {
               const p = certificate.payload ?? {};
 
+              // Uploaded image/PDF
               const fileUrl =
                 p.file_url ||
-                p.certificate_url ||
                 p.image ||
+                p.certificate_url ||
                 "";
 
+              // Original verification link
+              const originalUrl =
+                p.certificate_url || fileUrl;
+
               const isPdf = fileUrl
+                .split("?")[0]
                 .toLowerCase()
-                .includes(".pdf");
+                .endsWith(".pdf");
 
               return (
                 <motion.article
@@ -109,20 +116,20 @@ export default function CertificatesSection() {
                   }}
                   className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0d111c] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
                 >
+                  {/* Certificate Preview */}
                   <div className="relative flex h-52 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-500/10 via-indigo-500/10 to-purple-500/10">
                     {fileUrl && !isPdf ? (
                       <img
                         src={fileUrl}
                         alt={certificate.title}
                         className="h-full w-full object-contain p-3"
+                        loading="lazy"
                       />
                     ) : (
                       <div className="text-center">
                         <Award className="mx-auto h-16 w-16 text-cyan-300" />
                         <p className="mt-3 text-xs text-slate-400">
-                          {isPdf
-                            ? "PDF Certificate"
-                            : "Certificate"}
+                          {isPdf ? "PDF Certificate" : "Certificate"}
                         </p>
                       </div>
                     )}
@@ -132,6 +139,7 @@ export default function CertificatesSection() {
                     </div>
                   </div>
 
+                  {/* Certificate Details */}
                   <div className="p-5">
                     <h3 className="text-lg font-bold text-white">
                       {certificate.title}
@@ -155,34 +163,45 @@ export default function CertificatesSection() {
                       </p>
                     )}
 
+                    {p.expiry_date && (
+                      <p className="mt-2 text-xs text-slate-500">
+                        Valid Until: {p.expiry_date}
+                      </p>
+                    )}
+
                     {p.credential_id && (
                       <p className="mt-2 break-all text-xs text-slate-500">
                         Credential ID: {p.credential_id}
                       </p>
                     )}
 
-                    {fileUrl && (
-                      <div className="mt-5 flex gap-3">
-                        <a
-                          href={fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 py-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                          View
-                        </a>
+                    {/* Action Buttons */}
+                    {(originalUrl || fileUrl) && (
+                      <div className="mt-5 flex flex-wrap gap-3">
+                        {originalUrl && (
+                          <a
+                            href={originalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 py-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
+                          >
+                            <ExternalLink className="h-4 w-4 shrink-0" />
+                            View Original
+                          </a>
+                        )}
 
-                        <a
-                          href={fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          download
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-4 py-2.5 text-xs font-bold text-slate-950"
-                        >
-                          <Download className="h-4 w-4" />
-                          Download
-                        </a>
+                        {fileUrl && (
+                          <a
+                            href={fileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download
+                            className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-3 py-2.5 text-xs font-bold text-slate-950 transition hover:opacity-90"
+                          >
+                            <Download className="h-4 w-4 shrink-0" />
+                            Download
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
