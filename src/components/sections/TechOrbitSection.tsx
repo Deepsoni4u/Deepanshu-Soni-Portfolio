@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Zap,
   Layers,
-  Github,
+  GitBranch,
   Workflow,
   LockKeyhole,
   Braces,
@@ -461,7 +461,7 @@ export default function TechOrbitSection() {
 
             <div className="mt-10 flex items-center justify-between gap-2">
               {[
-                { label: "GitHub", icon: Github },
+                { label: "GitHub", icon: GitBranch },
                 { label: "Vercel", icon: Zap },
                 { label: "Live Site", icon: Globe },
               ].map((item, index) => {
