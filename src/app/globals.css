@@ -1,67 +1,3 @@
-@import "tailwindcss";
-
-:root {
-  --background: #06070b;
-  --foreground: #f4f6fb;
-  --surface: rgba(15, 18, 30, 0.68);
-  --surface-strong: rgba(20, 24, 40, 0.85);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --accent-cyan: #22d3ee;
-  --accent-indigo: #6366f1;
-  --accent-violet: #a855f7;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains);
-}
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
-  selection-background-color: rgba(34, 211, 238, 0.25);
-}
-
-::selection {
-  background: rgba(34, 211, 238, 0.28);
-  color: #ffffff;
-}
-
-/* Subtle tech grid backdrop */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Glass card utility */
-.glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(19, 23, 38, 0.78) 0%,
-    rgba(11, 13, 22, 0.64) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Marquee animation */
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
   100% {
     transform: translateX(-50%);
   }
@@ -92,5 +28,67 @@ body {
   animation: float-slow 5s ease-in-out infinite;
 }
 
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #06070b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
 
-/* Soft cyan/indigo animated waves for the hero background. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Print optimization for Resume modal */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+
+/* Project photo trail: pointer and touch friendly, with a small capped trail. */
+.project-photo-trail {
+  touch-action: pan-y;
+}
+.project-photo-trail__stamp {
+  position: absolute;
+  display: block;
+  width: clamp(64px, 13vw, 116px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.75);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(34, 211, 238, 0.2);
+  transform: translate(-50%, -50%) rotate(-5deg) scale(0.72);
+  opacity: 0;
+  animation: project-photo-trail-fade 650ms ease-out forwards;
+}
+@keyframes project-photo-trail-fade {
+  12% { opacity: 0.92; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -62%) rotate(5deg) scale(0.82); }
+}
+@media (hover: none) {
+  .project-photo-trail__stamp { width: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-photo-trail__stamp { animation: none; opacity: 0; }
+}
