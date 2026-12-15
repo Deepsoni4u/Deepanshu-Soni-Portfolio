@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ToolsSection from "@/components/sections/ToolsSection";
+import TechOrbitSection from "@/components/sections/TechOrbitSection";
 import WorksSection from "@/components/sections/WorksSection";
 import CertificatesSection from "@/components/sections/CertificatesSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -25,6 +26,7 @@ export default function PortfolioShell() {
   const handleSelectPlan = (planName: string) => {
     setSelectedPlan(planName);
     const el = document.getElementById("contact");
+
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
@@ -39,16 +41,22 @@ export default function PortfolioShell() {
         <HeroSection />
         <AboutSection />
         <ToolsSection />
+
+        {/* Technology Architecture Section */}
+        <TechOrbitSection />
+
         <WorksSection />
 
         {/* Certificates Section */}
         <CertificatesSection />
 
         <ServicesSection />
+
         <SmartProjectFinder
           onRequestQuote={(plan, brief) => {
             setSelectedPlan(plan);
             setProjectBrief(brief);
+
             window.setTimeout(
               () =>
                 document
@@ -58,9 +66,11 @@ export default function PortfolioShell() {
             );
           }}
         />
+
         <WhyWorkSection />
         <PricingSection onSelectPlan={handleSelectPlan} />
         <ReviewsFaqSection />
+
         <ContactSection
           selectedPlan={selectedPlan}
           onPlanChange={setSelectedPlan}
