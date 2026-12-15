@@ -17,6 +17,7 @@ import ReviewsFaqSection from "@/components/sections/ReviewsFaqSection";
 import ContactSection from "@/components/sections/ContactSection";
 import DeepAIAssistant from "@/components/assistant/DeepAIAssistant";
 import PageViewTracker from "@/components/analytics/PageViewTracker";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default function PortfolioShell() {
   const [selectedPlan, setSelectedPlan] = useState("Premium (₹14,999)");
@@ -24,7 +25,6 @@ export default function PortfolioShell() {
 
   const handleSelectPlan = (planName: string) => {
     setSelectedPlan(planName);
-
     const el = document.getElementById("contact");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -38,38 +38,39 @@ export default function PortfolioShell() {
 
       <main className="flex-1">
         <HeroSection />
-        <AboutSection />
-        <ToolsSection />
-        <WorksSection />
+        <ScrollReveal><AboutSection /></ScrollReveal>
+        <ScrollReveal delay={50}><ToolsSection /></ScrollReveal>
+        <ScrollReveal delay={30}><WorksSection /></ScrollReveal>
 
-        <CertificatesSection />
+        {/* Certificates Section */}
+        <ScrollReveal delay={50}><CertificatesSection /></ScrollReveal>
 
-        <ServicesSection />
-
-        <SmartProjectFinder
-          onRequestQuote={(plan, brief) => {
-            setSelectedPlan(plan);
-            setProjectBrief(brief);
-
-            window.setTimeout(
-              () =>
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" }),
-              50
-            );
-          }}
-        />
-
-        <WhyWorkSection />
-        <PricingSection onSelectPlan={handleSelectPlan} />
-        <ReviewsFaqSection />
-
-        <ContactSection
-          selectedPlan={selectedPlan}
-          onPlanChange={setSelectedPlan}
-          prefillMessage={projectBrief}
-        />
+        <ScrollReveal delay={30}><ServicesSection /></ScrollReveal>
+        <ScrollReveal delay={40}>
+          <SmartProjectFinder
+            onRequestQuote={(plan, brief) => {
+              setSelectedPlan(plan);
+              setProjectBrief(brief);
+              window.setTimeout(
+                () =>
+                  document
+                    .getElementById("contact")
+                    ?.scrollIntoView({ behavior: "smooth" }),
+                50
+              );
+            }}
+          />
+        </ScrollReveal>
+        <ScrollReveal delay={30}><WhyWorkSection /></ScrollReveal>
+        <ScrollReveal delay={40}><PricingSection onSelectPlan={handleSelectPlan} /></ScrollReveal>
+        <ScrollReveal delay={30}><ReviewsFaqSection /></ScrollReveal>
+        <ScrollReveal delay={30}>
+          <ContactSection
+            selectedPlan={selectedPlan}
+            onPlanChange={setSelectedPlan}
+            prefillMessage={projectBrief}
+          />
+        </ScrollReveal>
       </main>
 
       <Footer />
