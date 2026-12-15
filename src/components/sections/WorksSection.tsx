@@ -349,7 +349,7 @@ export default function WorksSection() {
                       </span>
                     </div>
 
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <div className="group relative aspect-[16/10] w-full overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.title}
