@@ -1,19 +1,18 @@
-
 "use client";
 
 import React from "react";
 import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Cloud,
   Code2,
+  Cpu,
   Database,
+  Globe,
+  Layers,
+  Mail,
   Server,
   ShoppingCart,
-  Cloud,
-  BriefcaseBusiness,
-  ArrowUpRight,
-  Layers,
-  Globe,
-  Terminal,
-  Cpu,
 } from "lucide-react";
 
 const technologies = [
@@ -22,7 +21,7 @@ const technologies = [
     number: "01",
     title: "FRONTEND",
     subtitle: "User Interface & Experience",
-    description: "Building responsive, interactive and modern interfaces.",
+    description: "Responsive, interactive interfaces built for real users.",
     tech: ["React", "Next.js", "HTML", "CSS", "Tailwind"],
     icon: Code2,
     position: "node-frontend",
@@ -32,44 +31,14 @@ const technologies = [
     number: "02",
     title: "BACKEND",
     subtitle: "Logic & Application Layer",
-    description: "Creating application logic, APIs and secure workflows.",
+    description: "Application logic, APIs and reliable server workflows.",
     tech: ["PHP", "Node.js", "REST APIs"],
     icon: Server,
     position: "node-backend",
   },
   {
-    id: "database",
-    number: "03",
-    title: "DATABASE",
-    subtitle: "Data & Storage",
-    description: "Managing structured data, authentication and storage.",
-    tech: ["Supabase", "MySQL"],
-    icon: Database,
-    position: "node-database",
-  },
-  {
-    id: "commerce",
-    number: "04",
-    title: "CMS & COMMERCE",
-    subtitle: "Websites & Online Stores",
-    description: "Building manageable websites and e-commerce platforms.",
-    tech: ["WordPress", "WooCommerce", "Shopify", "Wix"],
-    icon: ShoppingCart,
-    position: "node-commerce",
-  },
-  {
-    id: "deployment",
-    number: "05",
-    title: "DEPLOYMENT",
-    subtitle: "Infrastructure & Launch",
-    description: "Taking projects from development to production.",
-    tech: ["Git", "GitHub", "Vercel", "Hosting"],
-    icon: Cloud,
-    position: "node-deployment",
-  },
-  {
     id: "experience",
-    number: "06",
+    number: "03",
     title: "EXPERIENCE",
     subtitle: "Professional Development",
     description: "3+ years of hands-on website development experience.",
@@ -77,43 +46,60 @@ const technologies = [
     icon: BriefcaseBusiness,
     position: "node-experience",
   },
-];
+  {
+    id: "database",
+    number: "04",
+    title: "DATABASE",
+    subtitle: "Data & Storage",
+    description: "Structured data, authentication and application storage.",
+    tech: ["Supabase", "MySQL"],
+    icon: Database,
+    position: "node-database",
+  },
+  {
+    id: "deployment",
+    number: "05",
+    title: "DEPLOYMENT",
+    subtitle: "Infrastructure & Launch",
+    description: "Moving projects from local development to production.",
+    tech: ["Git", "GitHub", "Vercel", "Hosting"],
+    icon: Cloud,
+    position: "node-deployment",
+  },
+  {
+    id: "commerce",
+    number: "06",
+    title: "CMS & COMMERCE",
+    subtitle: "Websites & Online Stores",
+    description: "Manageable websites and conversion-ready online stores.",
+    tech: ["WordPress", "WooCommerce", "Shopify", "Wix"],
+    icon: ShoppingCart,
+    position: "node-commerce",
+  },
+] as const;
 
-function TechnologyNode({
-  item,
-}: {
-  item: (typeof technologies)[number];
-}) {
+function TechnologyNode({ item }: { item: (typeof technologies)[number] }) {
   const Icon = item.icon;
 
   return (
     <article className={`tech-node ${item.position}`}>
-      <div className="node-connector-dot" />
-
-      <div className="node-visual">
-        <div className="node-visual-glow" />
-        <div className="node-icon">
-          <Icon size={29} strokeWidth={1.5} />
+      <div className="node-object" aria-hidden="true">
+        <div className="node-object-face">
+          <Icon size={27} strokeWidth={1.55} />
         </div>
-        <span className="node-number">{item.number}</span>
+        <span className="node-object-index">{item.number}</span>
+        <span className="node-object-side" />
       </div>
 
       <div className="node-card">
         <div className="node-card-top">
-          <span>{item.title}</span>
-          <span className="node-status">
-            <span />
-            ACTIVE
-          </span>
+          <span className="node-category">{item.title}</span>
+          <span className="node-status"><i /> ACTIVE</span>
         </div>
-
         <h3>{item.subtitle}</h3>
         <p>{item.description}</p>
-
         <div className="node-tech-list">
-          {item.tech.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
+          {item.tech.map((tech) => <span key={tech}>{tech}</span>)}
         </div>
       </div>
     </article>
@@ -122,29 +108,28 @@ function TechnologyNode({
 
 export default function TechOrbitSection() {
   return (
-    <section id="technology" className="tech-universe">
+    <section id="technology" className="tech-universe" aria-labelledby="tech-title">
       <style>{`
         .tech-universe {
-          --cyan: #72fff0;
-          --blue: #638cff;
-          --purple: #9c7aff;
+          --tech-cyan: #82fff3;
+          --tech-muted: #81909f;
           position: relative;
           isolation: isolate;
           overflow: hidden;
-          padding: 115px 24px 75px;
+          padding: clamp(76px, 8vw, 112px) 24px 34px;
           color: #f4f7ff;
           background:
-            radial-gradient(ellipse at 50% 43%, rgba(27, 93, 105, .16), transparent 36%),
-            radial-gradient(ellipse at 15% 70%, rgba(70, 68, 160, .10), transparent 30%),
+            radial-gradient(ellipse at 50% 43%, rgba(24, 108, 116, .19), transparent 38%),
+            radial-gradient(ellipse at 14% 72%, rgba(76, 74, 164, .10), transparent 31%),
             #05070c;
         }
-
         .tech-universe::before {
           content: "";
           position: absolute;
           inset: 0;
           z-index: -1;
-          opacity: .45;
+          opacity: .43;
+          pointer-events: none;
           background-image:
             radial-gradient(1px 1px at 10% 20%, #c7ffff 98%, transparent),
             radial-gradient(1px 1px at 30% 70%, #8ca9c9 98%, transparent),
@@ -152,32 +137,28 @@ export default function TechOrbitSection() {
             radial-gradient(1px 1px at 90% 60%, #8ca9c9 98%, transparent),
             radial-gradient(1px 1px at 50% 90%, #c7ffff 98%, transparent);
           background-size: 190px 170px, 230px 220px, 260px 190px, 210px 250px, 280px 210px;
-          pointer-events: none;
         }
-
         .tech-universe::after {
           content: "";
           position: absolute;
-          top: 20%;
+          z-index: -1;
+          top: 19%;
           left: 50%;
-          width: 580px;
-          height: 580px;
-          border: 1px solid rgba(114,255,240,.035);
+          width: min(720px, 90vw);
+          aspect-ratio: 1;
+          border: 1px solid rgba(114,255,240,.055);
           border-radius: 50%;
           transform: translateX(-50%);
-          box-shadow: 0 0 100px rgba(72, 220, 222, .035);
+          box-shadow: 0 0 120px rgba(72,220,222,.055), inset 0 0 100px rgba(72,220,222,.025);
           pointer-events: none;
-          z-index: -1;
         }
-
         .tech-heading {
+          position: relative;
+          z-index: 2;
           max-width: 850px;
           margin: 0 auto;
           text-align: center;
-          position: relative;
-          z-index: 2;
         }
-
         .tech-eyebrow {
           display: inline-flex;
           align-items: center;
@@ -185,53 +166,47 @@ export default function TechOrbitSection() {
           padding: 8px 14px;
           border: 1px solid rgba(114,255,240,.2);
           border-radius: 3px;
-          color: var(--cyan);
+          color: var(--tech-cyan);
           background: rgba(114,255,240,.045);
           font-size: 10px;
           font-weight: 700;
-          letter-spacing: 2.5px;
+          letter-spacing: 2.3px;
         }
-
-        .tech-eyebrow span {
+        .tech-eyebrow i {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: var(--cyan);
-          box-shadow: 0 0 12px var(--cyan);
-          animation: techPulse 2s infinite;
+          background: var(--tech-cyan);
+          box-shadow: 0 0 12px var(--tech-cyan);
+          animation: techPulse 2s ease-in-out infinite;
         }
-
         .tech-heading h2 {
-          margin: 23px 0 13px;
-          font-size: clamp(34px, 5vw, 61px);
+          margin: 22px 0 13px;
+          font-size: clamp(35px, 5vw, 62px);
           line-height: 1.08;
           font-weight: 800;
-          letter-spacing: -2.5px;
+          letter-spacing: -2.6px;
         }
-
         .tech-heading h2 strong {
-          font-weight: 800;
-          background: linear-gradient(100deg, #83fff1, #8d9fff 55%, #bd9aff);
+          background: linear-gradient(100deg, #83fff1, #8d9fff 56%, #bd9aff);
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
         }
-
         .tech-heading p {
           max-width: 590px;
-          margin: auto;
+          margin: 0 auto;
           color: #8993a7;
-          font-size: 14px;
+          font-size: 13px;
           line-height: 1.8;
         }
-
         .tech-map {
           position: relative;
-          max-width: 1160px;
-          height: 710px;
-          margin: 25px auto 0;
+          width: min(1160px, 100%);
+          height: 690px;
+          margin: 24px auto 0;
+          perspective: 1400px;
         }
-
         .tech-circuit {
           position: absolute;
           inset: 0;
@@ -240,894 +215,330 @@ export default function TechOrbitSection() {
           overflow: visible;
           pointer-events: none;
         }
-
-        .circuit-base {
+        .circuit-base, .circuit-glow {
           fill: none;
-          stroke: rgba(91, 219, 217, .30);
-          stroke-width: 1.25;
+          stroke-linecap: square;
+          stroke-linejoin: bevel;
         }
-
+        .circuit-base { stroke: rgba(91,219,217,.30); stroke-width: 1.35; }
         .circuit-glow {
-          fill: none;
-          stroke: rgba(114, 255, 240, .8);
-          stroke-width: 1.5;
-          stroke-dasharray: 5 13;
-          animation: circuitFlow 7s linear infinite;
-          filter: drop-shadow(0 0 5px rgba(114,255,240,.75));
+          stroke: rgba(145,255,245,.92);
+          stroke-width: 1.55;
+          stroke-dasharray: 3 13;
+          filter: drop-shadow(0 0 5px rgba(114,255,240,.8));
+          animation: circuitFlow 8s linear infinite;
         }
-
-        .circuit-dot {
-          fill: #8ffff2;
-          filter: drop-shadow(0 0 6px #72fff0);
+        .circuit-node { fill: #a4fff8; filter: drop-shadow(0 0 6px #72fff0); }
+        .circuit-particle {
+          fill: #e2fffc;
+          filter: drop-shadow(0 0 5px #72fff0) drop-shadow(0 0 10px #72fff0);
         }
-
         .tech-core {
           position: absolute;
-          top: 48%;
+          z-index: 5;
+          top: 49%;
           left: 50%;
-          z-index: 4;
-          width: 180px;
+          width: 190px;
           text-align: center;
           transform: translate(-50%, -50%);
+          pointer-events: none;
         }
-
+        .core-platform-wrap {
+          position: relative;
+          width: 142px;
+          height: 124px;
+          margin: 0 auto 4px;
+          display: grid;
+          place-items: center;
+          filter: drop-shadow(0 0 19px rgba(114,255,240,.22));
+        }
         .core-platform {
           position: relative;
           display: grid;
           place-items: center;
-          width: 100px;
-          height: 100px;
-          margin: 0 auto 18px;
-          transform: rotate(45deg) scale(.78);
-          border: 1px solid rgba(114,255,240,.8);
-          background: linear-gradient(145deg, #142e36, #071117);
-          box-shadow:
-            0 0 16px rgba(114,255,240,.55),
-            0 0 65px rgba(114,255,240,.22),
-            inset 0 0 20px rgba(114,255,240,.18);
-          animation: coreFloat 4s ease-in-out infinite;
+          width: 78px;
+          height: 78px;
+          transform: rotate(45deg);
+          border: 1px solid rgba(140,255,247,.95);
+          background: linear-gradient(145deg, #205c65, #0b202b 58%, #102c40);
+          box-shadow: 8px 8px 0 rgba(5,23,31,.95), 14px 14px 0 rgba(4,13,22,.76), 0 0 24px rgba(114,255,240,.65), inset 0 0 24px rgba(114,255,240,.3);
+          animation: coreFloat 4.5s ease-in-out infinite;
         }
-
-        .core-platform::before,
-        .core-platform::after {
+        .core-platform::before, .core-platform::after {
           content: "";
           position: absolute;
-          inset: 11px;
-          border: 1px solid rgba(114,255,240,.55);
+          inset: 9px;
+          border: 1px solid rgba(164,255,248,.65);
         }
-
         .core-platform::after {
-          inset: -10px;
-          border-color: rgba(114,255,240,.17);
-          animation: coreRing 5s linear infinite;
+          inset: -13px;
+          border-style: dashed;
+          border-color: rgba(114,255,240,.36);
+          animation: coreRing 18s linear infinite;
         }
-
         .core-platform svg {
           transform: rotate(-45deg);
-          color: #a1fff7;
-          filter: drop-shadow(0 0 10px #72fff0);
+          color: #c5fffa;
+          filter: drop-shadow(0 0 8px #72fff0);
         }
-
+        .core-orbit {
+          position: absolute;
+          width: 128px;
+          height: 76px;
+          border: 1px solid rgba(114,255,240,.25);
+          transform: rotate(-28deg) skewX(-18deg);
+          border-radius: 50%;
+        }
         .core-label {
           color: #f2ffff;
-          font-size: 12px;
+          font-size: 11px;
           font-weight: 800;
           letter-spacing: 2px;
           white-space: nowrap;
+          text-shadow: 0 0 12px rgba(114,255,240,.35);
         }
-
         .core-caption {
-          margin-top: 7px;
+          margin-top: 6px;
           color: #728d9a;
-          font-size: 9px;
+          font-size: 8px;
           letter-spacing: 2px;
         }
-
         .tech-node {
           position: absolute;
           z-index: 3;
           width: 250px;
+          transform-style: preserve-3d;
         }
-
-        .node-frontend {
-          top: 1%;
-          left: 4%;
-        }
-
-        .node-backend {
-          top: 1%;
-          right: 4%;
-        }
-
-        .node-database {
-          top: 37%;
-          right: 0;
-        }
-
-        .node-commerce {
-          bottom: 0;
-          right: 13%;
-        }
-
-        .node-deployment {
-          bottom: 0;
-          left: 13%;
-        }
-
-        .node-experience {
-          top: 37%;
-          left: 0;
-        }
-
-        .node-visual {
+        .node-frontend { top: 1%; left: 3%; }
+        .node-backend { top: 1%; right: 3%; }
+        .node-experience { top: 39%; left: 0; }
+        .node-database { top: 39%; right: 0; }
+        .node-deployment { bottom: 0; left: 12%; }
+        .node-commerce { bottom: 0; right: 12%; }
+        .node-object {
           position: relative;
-          width: 78px;
-          height: 78px;
+          width: 76px;
+          height: 65px;
+          margin: 0 auto 13px;
+          transform: perspective(650px) rotateX(13deg) rotateY(-15deg);
+          transform-style: preserve-3d;
+          animation: objectFloat 5s ease-in-out infinite;
+        }
+        .tech-node:nth-of-type(2) .node-object { animation-delay: -.8s; }
+        .tech-node:nth-of-type(3) .node-object { animation-delay: -1.6s; }
+        .tech-node:nth-of-type(4) .node-object { animation-delay: -2.4s; }
+        .tech-node:nth-of-type(5) .node-object { animation-delay: -3.2s; }
+        .tech-node:nth-of-type(6) .node-object { animation-delay: -4s; }
+        .node-object-face {
+          position: absolute;
+          inset: 0;
           display: grid;
           place-items: center;
-          margin: 0 auto 13px;
-          border: 1px solid rgba(114,255,240,.38);
-          background: linear-gradient(145deg, rgba(20,49,57,.95), rgba(7,13,22,.98));
-          clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-          filter: drop-shadow(0 0 12px rgba(114,255,240,.15));
+          color: #aafff7;
+          border: 1px solid rgba(135,255,246,.75);
+          background: linear-gradient(145deg, rgba(37,86,96,.98), rgba(6,16,27,.99));
+          clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+          filter: drop-shadow(0 0 12px rgba(114,255,240,.3));
+          box-shadow: inset 0 0 18px rgba(114,255,240,.17);
         }
-
-        .node-visual-glow {
-          position: absolute;
-          width: 45px;
-          height: 45px;
-          border-radius: 50%;
-          background: rgba(114,255,240,.18);
-          filter: blur(17px);
-        }
-
-        .node-icon {
-          position: relative;
-          color: #9afff5;
-          filter: drop-shadow(0 0 8px rgba(114,255,240,.7));
-        }
-
-        .node-number {
+        .node-object-face svg { filter: drop-shadow(0 0 8px rgba(114,255,240,.75)); }
+        .node-object-index {
           position: absolute;
           right: 10px;
-          bottom: 12px;
-          color: #6c969a;
-          font-size: 8px;
+          bottom: 9px;
+          z-index: 2;
+          color: rgba(190,255,250,.65);
+          font-size: 7px;
         }
-
+        .node-object-side {
+          position: absolute;
+          left: 10px;
+          right: 10px;
+          bottom: -7px;
+          height: 8px;
+          background: linear-gradient(90deg, #102b32, #27636a, #10232e);
+          transform: skewX(-35deg);
+          opacity: .85;
+        }
         .node-card {
-          padding: 16px;
-          border: 1px solid rgba(137, 172, 194, .17);
+          padding: 15px 15px 14px;
+          border: 1px solid rgba(137,172,194,.2);
           border-radius: 5px;
-          background: linear-gradient(145deg, rgba(18,26,38,.91), rgba(7,11,18,.94));
-          box-shadow: 0 15px 45px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.035);
-          transition: border-color .3s, transform .3s, box-shadow .3s;
+          background: linear-gradient(145deg, rgba(18,30,43,.96), rgba(5,10,18,.97));
+          box-shadow: 0 17px 38px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.055), 0 0 22px rgba(83,230,220,.045);
+          transform: perspective(1100px) rotateX(3deg) rotateY(-2deg) translateZ(4px);
+          transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
         }
-
-        .node-card:hover {
-          transform: translateY(-5px);
-          border-color: rgba(114,255,240,.55);
-          box-shadow: 0 15px 50px rgba(0,0,0,.4), 0 0 25px rgba(114,255,240,.08);
+        .tech-node:hover .node-card {
+          transform: perspective(1100px) rotateX(0) rotateY(0) translateY(-5px) translateZ(12px);
+          border-color: rgba(114,255,240,.62);
+          box-shadow: 0 24px 46px rgba(0,0,0,.48), 0 0 28px rgba(114,255,240,.12);
         }
-
-        .node-card-top {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          color: #83e9e2;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1.8px;
-        }
-
-        .node-status {
-          display: flex;
-          align-items: center;
-          gap: 5px;
-          color: #687f8b;
-          font-size: 8px;
-          letter-spacing: 1px;
-        }
-
-        .node-status span {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #68edc2;
-          box-shadow: 0 0 7px #68edc2;
-        }
-
-        .node-card h3 {
-          margin: 11px 0 6px;
-          color: #e8f1fa;
-          font-size: 14px;
-          font-weight: 700;
-        }
-
-        .node-card p {
-          margin: 0;
-          color: #8491a3;
-          font-size: 11px;
-          line-height: 1.6;
-        }
-
-        .node-tech-list {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 5px;
-          margin-top: 13px;
-        }
-
-        .node-tech-list span {
-          padding: 5px 7px;
-          border: 1px solid rgba(114,255,240,.12);
-          border-radius: 2px;
-          color: #a7c6d0;
-          background: rgba(114,255,240,.045);
-          font-size: 9px;
-        }
-
+        .node-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .node-category { color: #83e9e2; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
+        .node-status { display: inline-flex; align-items: center; gap: 5px; color: #718491; font-size: 7px; letter-spacing: 1px; }
+        .node-status i { width: 5px; height: 5px; border-radius: 50%; background: #68edc2; box-shadow: 0 0 7px #68edc2; }
+        .node-card h3 { margin: 10px 0 5px; color: #e8f1fa; font-size: 13px; font-weight: 700; }
+        .node-card p { min-height: 32px; margin: 0; color: #8491a3; font-size: 10px; line-height: 1.6; }
+        .node-tech-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+        .node-tech-list span { padding: 4px 6px; border: 1px solid rgba(114,255,240,.14); border-radius: 2px; color: #a7c6d0; background: rgba(114,255,240,.045); font-size: 8px; line-height: 1.3; }
         .tech-bottom {
           position: relative;
           z-index: 2;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 20px;
-          max-width: 1160px;
+          gap: 18px;
+          width: min(1160px, 100%);
           margin: 0 auto;
-          padding-top: 25px;
-          border-top: 1px solid rgba(151,177,198,.12);
+          padding-top: 18px;
+          border-top: 1px solid rgba(151,177,198,.13);
         }
+        .tech-bottom-label { display: inline-flex; align-items: center; gap: 7px; color: #718092; font-size: 8px; letter-spacing: 1.7px; font-weight: 700; white-space: nowrap; }
+        .tech-bottom-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+        .tech-bottom-links a { display: inline-flex; align-items: center; gap: 6px; color: #a3afbd; font-size: 10px; text-decoration: none; transition: color .2s ease; }
+        .tech-bottom-links a:hover { color: var(--tech-cyan); }
+        .tech-bottom-links svg { width: 13px; height: 13px; }
+        .tech-bottom-note { color: #5e6b7b; font-size: 8px; letter-spacing: .4px; text-align: right; }
+        @keyframes circuitFlow { to { stroke-dashoffset: -192; } }
+        @keyframes coreFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+        @keyframes coreRing { to { rotate: 360deg; } }
+        @keyframes objectFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+        @keyframes techPulse { 50% { opacity: .35; } }
 
-        .tech-bottom-label {
-          color: #65788c;
-          font-size: 9px;
-          letter-spacing: 2px;
-          font-weight: 700;
+        @media (max-width: 1050px) and (min-width: 701px) {
+          .tech-map { height: 760px; }
+          .tech-node { width: 220px; }
+          .node-frontend { left: 1%; }
+          .node-backend { right: 1%; }
+          .node-experience { top: 39%; left: 0; }
+          .node-database { top: 39%; right: 0; }
+          .node-deployment { left: 7%; }
+          .node-commerce { right: 7%; }
+          .tech-core { top: 49%; }
         }
-
-        .tech-bottom-links {
-          display: flex;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 20px;
-        }
-
-        .tech-bottom-links a {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          color: #9ba8b9;
-          font-size: 11px;
-          text-decoration: none;
-          transition: color .2s;
-        }
-
-        .tech-bottom-links a:hover {
-          color: var(--cyan);
-        }
-
-        .tech-bottom-links svg {
-          width: 14px;
-          height: 14px;
-        }
-
-        .tech-bottom-note {
-          color: #566477;
-          font-size: 10px;
-        }
-
-        @keyframes circuitFlow {
-          to { stroke-dashoffset: -180; }
-        }
-
-        @keyframes coreFloat {
-          0%, 100% { transform: rotate(45deg) scale(.78) translateY(0); }
-          50% { transform: rotate(45deg) scale(.78) translateY(-7px); }
-        }
-
-        @keyframes coreRing {
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes techPulse {
-          50% { opacity: .35; }
-        }
-
-        @media (max-width: 900px) {
-          .tech-map {
-            height: 790px;
-            max-width: 740px;
-          }
-
-          .tech-node {
-            width: 215px;
-          }
-
-          .node-frontend { left: 0; }
-          .node-backend { right: 0; }
-          .node-experience { left: 0; top: 39%; }
-          .node-database { right: 0; top: 39%; }
-          .node-deployment { left: 4%; bottom: 0; }
-          .node-commerce { right: 4%; bottom: 0; }
-
-          .tech-core {
-            top: 48%;
-          }
-
-          .tech-bottom {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-        }
-
-        @media (max-width: 600px) {
-          .tech-universe {
-            padding: 80px 17px 45px;
-          }
-
-          .tech-heading h2 {
-            letter-spacing: -1.5px;
-          }
-
-          .tech-heading p {
-            font-size: 13px;
-          }
-
+        @media (max-width: 700px) {
+          .tech-universe { padding: 72px 17px 36px; }
+          .tech-heading h2 { letter-spacing: -1.5px; }
+          .tech-heading p { max-width: 480px; font-size: 12px; }
           .tech-map {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            gap: 18px 12px;
             height: auto;
-            margin-top: 45px;
-            padding-top: 0;
+            margin-top: 38px;
+            perspective: none;
           }
-
-          .tech-circuit {
-            display: none;
-          }
-
+          .tech-circuit { display: none; }
           .tech-core {
             position: relative;
             top: auto;
             left: auto;
             grid-column: 1 / -1;
-            order: -1;
             width: 100%;
-            margin: 0 auto 18px;
+            margin: 0 auto 7px;
             transform: none;
           }
-
-          .core-platform {
-            width: 75px;
-            height: 75px;
-            margin-bottom: 13px;
-          }
-
-          .tech-node {
-            position: relative;
-            inset: auto;
-            width: 100%;
-            min-width: 0;
-          }
-
-          .node-visual {
-            width: 57px;
-            height: 57px;
-            margin-bottom: 8px;
-          }
-
-          .node-icon svg {
-            width: 22px;
-            height: 22px;
-          }
-
-          .node-card {
-            padding: 11px;
-          }
-
-          .node-card-top {
-            font-size: 8px;
-            letter-spacing: 1px;
-          }
-
-          .node-status {
-            font-size: 7px;
-          }
-
-          .node-card h3 {
-            font-size: 12px;
-          }
-
-          .node-card p {
-            font-size: 10px;
-          }
-
-          .node-tech-list span {
-            padding: 4px 5px;
-            font-size: 8px;
-          }
-
-          .node-number {
-            right: 7px;
-            bottom: 9px;
-          }
-
-          .tech-bottom {
-            margin-top: 30px;
-            gap: 16px;
-          }
-
-          .tech-bottom-links {
-            gap: 14px;
-          }
-
-          .tech-bottom-note {
-            line-height: 1.6;
-          }
+          .core-platform-wrap { height: 108px; }
+          .core-platform { width: 68px; height: 68px; }
+          .tech-node { position: relative; inset: auto; width: 100%; min-width: 0; }
+          .node-object { width: 62px; height: 54px; margin-bottom: 10px; animation: none; }
+          .node-card { padding: 12px 10px; transform: none; }
+          .node-card h3 { font-size: 12px; }
+          .node-card p { min-height: 48px; font-size: 10px; }
+          .node-category { font-size: 8px; letter-spacing: 1px; }
+          .node-status { font-size: 6px; }
+          .node-tech-list { gap: 4px; }
+          .node-tech-list span { padding: 4px 5px; font-size: 7px; }
+          .tech-node:hover .node-card { transform: translateY(-3px); }
+          .tech-bottom { flex-direction: column; align-items: flex-start; margin-top: 30px; }
+          .tech-bottom-note { text-align: left; }
         }
-
-        @media (max-width: 360px) {
-          .tech-map {
-            grid-template-columns: 1fr;
-          }
-
-          .tech-core {
-            grid-column: 1;
-          }
-
-          .node-visual {
-            margin-bottom: 10px;
-          }
+        @media (max-width: 390px) {
+          .tech-map { grid-template-columns: 1fr; gap: 17px; }
+          .tech-core { grid-column: 1; }
+          .tech-node { max-width: 330px; margin: 0 auto; }
+          .node-object { margin-bottom: 8px; }
+          .node-card p { min-height: 0; }
         }
-
         @media (prefers-reduced-motion: reduce) {
-          .tech-universe *,
-          .tech-universe *::before,
-          .tech-universe *::after {
+          .tech-universe *, .tech-universe *::before, .tech-universe *::after {
             animation-duration: .01ms !important;
             animation-iteration-count: 1 !important;
             scroll-behavior: auto !important;
-          }
-        }
-
-
-        /* ===== ISOMETRIC NETWORK FINISH ===== */
-        .tech-map { perspective: 1400px; }
-
-        .tech-node { transform-style: preserve-3d; }
-
-        .node-visual {
-          transform: perspective(700px) rotateX(12deg) rotateY(-13deg) translateZ(12px);
-          border: 1px solid rgba(135,255,246,.72);
-          background: linear-gradient(145deg, rgba(37,86,96,.98), rgba(6,16,27,.99));
-          box-shadow:
-            8px 9px 0 rgba(8,27,36,.92),
-            13px 15px 0 rgba(4,13,22,.72),
-            0 0 28px rgba(114,255,240,.2),
-            inset 0 0 18px rgba(114,255,240,.16);
-          transition: transform .45s ease, filter .45s ease;
-          animation: nodeHover 5s ease-in-out infinite;
-        }
-
-        .tech-node:nth-of-type(2) .node-visual { animation-delay: -.8s; }
-        .tech-node:nth-of-type(3) .node-visual { animation-delay: -1.6s; }
-        .tech-node:nth-of-type(4) .node-visual { animation-delay: -2.4s; }
-        .tech-node:nth-of-type(5) .node-visual { animation-delay: -3.2s; }
-        .tech-node:nth-of-type(6) .node-visual { animation-delay: -4s; }
-
-        .node-visual::before {
-          content: "";
-          position: absolute;
-          inset: 8px;
-          border: 1px solid rgba(170,255,250,.28);
-          clip-path: inherit;
-          pointer-events: none;
-        }
-
-        .tech-node:hover .node-visual {
-          animation-play-state: paused;
-          transform: perspective(700px) rotateX(4deg) rotateY(-4deg) translateY(-8px) translateZ(22px) scale(1.06);
-          filter: drop-shadow(0 0 17px rgba(114,255,240,.35));
-        }
-
-        .node-card {
-          transform: perspective(1100px) rotateX(4deg) rotateY(-2deg) translateZ(5px);
-          border-color: rgba(114,255,240,.24);
-          background: linear-gradient(145deg, rgba(20,39,52,.97), rgba(5,10,18,.98));
-          box-shadow:
-            0 19px 38px rgba(0,0,0,.42),
-            inset 0 1px rgba(255,255,255,.07),
-            0 0 24px rgba(83,230,220,.055);
-          transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-        }
-
-        .node-card:hover {
-          transform: perspective(1100px) rotateX(0) rotateY(0) translateY(-7px) translateZ(15px);
-          border-color: rgba(114,255,240,.65);
-          box-shadow: 0 25px 48px rgba(0,0,0,.5), 0 0 30px rgba(114,255,240,.13);
-        }
-
-        .core-platform {
-          width: 112px;
-          height: 112px;
-          border: 2px solid rgba(140,255,247,.95);
-          background: linear-gradient(145deg, #205c65, #0b202b 58%, #102c40);
-          box-shadow:
-            0 0 20px rgba(114,255,240,.72),
-            0 0 65px rgba(114,255,240,.3),
-            12px 12px 0 rgba(5,23,31,.92),
-            18px 18px 0 rgba(4,13,22,.72),
-            inset 0 0 25px rgba(114,255,240,.3);
-        }
-
-        .core-platform::before { inset: 13px; border-color: rgba(164,255,248,.85); }
-        .core-platform::after { inset: -18px; border: 1px dashed rgba(114,255,240,.48); }
-        .tech-core { filter: drop-shadow(0 0 20px rgba(114,255,240,.18)); }
-
-        .circuit-base { stroke: rgba(91,219,217,.38); stroke-width: 1.5; }
-        .circuit-glow {
-          stroke: #91fff5;
-          stroke-width: 1.8;
-          stroke-dasharray: 4 12;
-          filter: drop-shadow(0 0 7px rgba(114,255,240,.9));
-        }
-        .circuit-dot { r: 3.5; }
-
-        .node-connector-dot {
-          position: absolute;
-          left: 50%;
-          top: 35px;
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #a4fff8;
-          box-shadow: 0 0 12px #72fff0, 0 0 24px rgba(114,255,240,.65);
-          transform: translate(-50%, -50%);
-          z-index: 4;
-        }
-
-        .tech-universe::after {
-          width: 720px;
-          height: 720px;
-          border-color: rgba(114,255,240,.065);
-          box-shadow: 0 0 120px rgba(72,220,222,.065), inset 0 0 110px rgba(72,220,222,.035);
-        }
-
-        @keyframes nodeHover {
-          0%, 100% { translate: 0 0; }
-          50% { translate: 0 -5px; }
-        }
-
-        @media (max-width: 900px) {
-          .node-visual { animation: none; }
-        }
-
-        @media (max-width: 600px) {
-          .node-visual {
-            transform: perspective(500px) rotateX(8deg) rotateY(-8deg);
-            animation: none;
-          }
-          .node-card { transform: none; }
-          .core-platform { width: 85px; height: 85px; }
-          .node-connector-dot { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .node-visual { animation: none !important; }
-        }
-
-        /* ===== FINAL ISOMETRIC DEPTH & NETWORK POLISH ===== */
-        .tech-map {
-          perspective: 1600px;
-          transform-style: preserve-3d;
-        }
-
-        .tech-circuit {
-          z-index: 1;
-          overflow: visible;
-        }
-
-        .circuit-base {
-          stroke: rgba(105, 232, 225, .34);
-          stroke-width: 1.7;
-          stroke-linecap: square;
-          stroke-linejoin: bevel;
-        }
-
-        .circuit-glow {
-          stroke: #9afff4;
-          stroke-width: 1.8;
-          stroke-dasharray: 3 15;
-          stroke-linecap: round;
-          filter: drop-shadow(0 0 5px rgba(114,255,240,.95));
-          animation: circuitFlow 5s linear infinite;
-        }
-
-        .circuit-dot {
-          fill: #b5fff9;
-          filter: drop-shadow(0 0 5px #72fff0) drop-shadow(0 0 12px rgba(114,255,240,.65));
-        }
-
-        .tech-node {
-          z-index: 3;
-          transform-style: preserve-3d;
-        }
-
-        .node-visual {
-          transform: perspective(750px) rotateX(17deg) rotateY(-18deg) translateZ(18px);
-          border: 1px solid rgba(151,255,248,.72);
-          background:
-            linear-gradient(145deg, rgba(47,105,113,.98), rgba(8,24,34,.98) 62%, rgba(4,12,22,.99));
-          box-shadow:
-            7px 8px 0 rgba(10,35,43,.95),
-            12px 14px 0 rgba(4,14,24,.82),
-            0 0 25px rgba(114,255,240,.22),
-            inset 0 0 20px rgba(114,255,240,.19);
-          animation: nodeHover 5.5s ease-in-out infinite;
-          transition: transform .4s ease, box-shadow .4s ease;
-        }
-
-        .node-visual::before {
-          inset: 8px;
-          border: 1px solid rgba(180,255,250,.38);
-        }
-
-        .node-visual::after {
-          content: "";
-          position: absolute;
-          inset: auto 12px -7px 12px;
-          height: 7px;
-          background: linear-gradient(90deg, rgba(6,24,32,.95), rgba(68,160,163,.8), rgba(6,24,32,.95));
-          transform: skewX(-35deg);
-          opacity: .9;
-          pointer-events: none;
-        }
-
-        .tech-node:nth-of-type(2) .node-visual { animation-delay: -.8s; }
-        .tech-node:nth-of-type(3) .node-visual { animation-delay: -1.6s; }
-        .tech-node:nth-of-type(4) .node-visual { animation-delay: -2.4s; }
-        .tech-node:nth-of-type(5) .node-visual { animation-delay: -3.2s; }
-        .tech-node:nth-of-type(6) .node-visual { animation-delay: -4s; }
-
-        .tech-node:hover .node-visual {
-          animation-play-state: paused;
-          transform: perspective(750px) rotateX(5deg) rotateY(-6deg) translateY(-9px) translateZ(28px) scale(1.06);
-          box-shadow:
-            9px 11px 0 rgba(10,35,43,.95),
-            15px 18px 0 rgba(4,14,24,.82),
-            0 0 38px rgba(114,255,240,.42),
-            inset 0 0 22px rgba(114,255,240,.24);
-        }
-
-        .node-card {
-          position: relative;
-          overflow: hidden;
-          transform: perspective(1200px) rotateX(5deg) rotateY(-3deg) translateZ(8px);
-          border-color: rgba(114,255,240,.28);
-          background:
-            linear-gradient(145deg, rgba(19,42,54,.97), rgba(5,11,20,.985));
-          box-shadow:
-            0 20px 42px rgba(0,0,0,.46),
-            5px 6px 0 rgba(4,14,23,.55),
-            inset 0 1px rgba(255,255,255,.075),
-            0 0 22px rgba(83,230,220,.06);
-        }
-
-        .node-card::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -65%;
-          width: 45%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, #a6fff8, transparent);
-          box-shadow: 0 0 12px #72fff0;
-          animation: cardScan 6s ease-in-out infinite;
-          pointer-events: none;
-        }
-
-        .node-card:hover {
-          transform: perspective(1200px) rotateX(0) rotateY(0) translateY(-7px) translateZ(18px);
-          border-color: rgba(114,255,240,.72);
-          box-shadow:
-            0 26px 48px rgba(0,0,0,.52),
-            0 0 30px rgba(114,255,240,.15),
-            inset 0 1px rgba(255,255,255,.09);
-        }
-
-        .core-platform {
-          width: 116px;
-          height: 116px;
-          border: 2px solid rgba(151,255,248,.96);
-          background:
-            linear-gradient(145deg, #276d72 0%, #12343e 48%, #081824 100%);
-          box-shadow:
-            0 0 22px rgba(114,255,240,.78),
-            0 0 72px rgba(114,255,240,.34),
-            10px 10px 0 rgba(5,26,35,.96),
-            17px 17px 0 rgba(3,13,23,.78),
-            inset 0 0 25px rgba(114,255,240,.32);
-        }
-
-        .core-platform::before {
-          inset: 13px;
-          border: 1px solid rgba(190,255,250,.82);
-        }
-
-        .core-platform::after {
-          inset: -19px;
-          border: 1px dashed rgba(114,255,240,.55);
-        }
-
-        .core-platform svg {
-          width: 44px;
-          height: 44px;
-        }
-
-        .tech-core {
-          filter: drop-shadow(0 0 22px rgba(114,255,240,.2));
-        }
-
-        .node-connector-dot {
-          z-index: 4;
-          background: #b5fff9;
-          box-shadow:
-            0 0 9px #72fff0,
-            0 0 20px rgba(114,255,240,.9),
-            0 0 34px rgba(114,255,240,.45);
-        }
-
-        .tech-universe::after {
-          width: 760px;
-          height: 760px;
-          border-color: rgba(114,255,240,.075);
-          box-shadow:
-            0 0 130px rgba(72,220,222,.075),
-            inset 0 0 120px rgba(72,220,222,.045);
-        }
-
-        @keyframes cardScan {
-          0%, 15% { left: -65%; opacity: 0; }
-          30% { opacity: .8; }
-          65%, 100% { left: 125%; opacity: 0; }
-        }
-
-        @keyframes nodeHover {
-          0%, 100% { translate: 0 0; }
-          50% { translate: 0 -6px; }
-        }
-
-        @media (max-width: 900px) {
-          .node-visual { animation: none; }
-          .node-card { transform: none; }
-        }
-
-        @media (max-width: 600px) {
-          .node-visual {
-            transform: perspective(500px) rotateX(9deg) rotateY(-9deg);
-            animation: none;
-          }
-          .node-card { transform: none; }
-          .core-platform { width: 88px; height: 88px; }
-          .node-connector-dot { display: none; }
-          .node-visual::after { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .node-visual,
-          .node-card::before {
-            animation: none !important;
+            transition-duration: .01ms !important;
           }
         }
       `}</style>
 
       <div className="tech-heading">
-        <div className="tech-eyebrow">
-          <span />
-          INSIDE MY DEVELOPMENT WORLD
-        </div>
-
-        <h2>
-          How I Build <strong>Digital Experiences.</strong>
-        </h2>
-
+        <div className="tech-eyebrow"><i /> INSIDE MY DEVELOPMENT WORLD</div>
+        <h2 id="tech-title">How I Build <strong>Digital Experiences.</strong></h2>
         <p>
-          Every great website is powered by a connected system.
-          Explore the technologies, tools and development layers
-          that bring my digital projects to life.
+          Every great website is powered by a connected system. Explore the
+          technologies, tools and development layers that bring my digital
+          projects to life.
         </p>
       </div>
 
       <div className="tech-map">
-        <svg
-          className="tech-circuit"
-          viewBox="0 0 1160 710"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
+        <svg className="tech-circuit" viewBox="0 0 1160 690" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="techCircuitGlow"><feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          </defs>
           <g className="circuit-base">
-            <path d="M580 340 L520 280 L430 280 L430 155 L175 155 L175 90" />
-            <path d="M580 340 L640 280 L730 280 L730 155 L985 155 L985 90" />
-            <path d="M580 340 L720 340 L820 340 L900 395 L1035 395" />
-            <path d="M580 340 L650 410 L650 515 L760 515 L850 575 L970 575" />
-            <path d="M580 340 L510 410 L510 515 L400 515 L310 575 L190 575" />
-            <path d="M580 340 L440 340 L340 340 L260 395 L125 395" />
+            <path id="circuit-frontend" d="M580 345 L520 285 L430 285 L430 160 L175 160 L175 100" />
+            <path id="circuit-backend" d="M580 345 L640 285 L730 285 L730 160 L985 160 L985 100" />
+            <path id="circuit-experience" d="M580 345 L455 345 L340 345 L255 405 L125 405" />
+            <path id="circuit-database" d="M580 345 L705 345 L820 345 L905 405 L1035 405" />
+            <path id="circuit-deployment" d="M580 345 L510 415 L510 525 L400 525 L310 590 L190 590" />
+            <path id="circuit-commerce" d="M580 345 L650 415 L650 525 L760 525 L850 590 L970 590" />
           </g>
-
-          <g className="circuit-glow">
-            <path d="M580 340 L520 280 L430 280 L430 155 L175 155 L175 90" />
-            <path d="M580 340 L640 280 L730 280 L730 155 L985 155 L985 90" />
-            <path d="M580 340 L720 340 L820 340 L900 395 L1035 395" />
-            <path d="M580 340 L650 410 L650 515 L760 515 L850 575 L970 575" />
-            <path d="M580 340 L510 410 L510 515 L400 515 L310 575 L190 575" />
-            <path d="M580 340 L440 340 L340 340 L260 395 L125 395" />
+          <g className="circuit-glow" filter="url(#techCircuitGlow)">
+            <use href="#circuit-frontend" /><use href="#circuit-backend" />
+            <use href="#circuit-experience" /><use href="#circuit-database" />
+            <use href="#circuit-deployment" /><use href="#circuit-commerce" />
           </g>
-
-          {[
-            [580, 190],
-            [340, 190],
-            [820, 190],
-            [950, 340],
-            [820, 590],
-            [340, 590],
-            [210, 340],
-          ].map(([x, y], index) => (
-            <circle
-              key={index}
-              className="circuit-dot"
-              cx={x}
-              cy={y}
-              r="3"
-            />
+          {[[430,285],[730,285],[340,345],[820,345],[510,525],[650,525],[175,160],[985,160],[125,405],[1035,405],[190,590],[970,590]].map(([x,y], index) => (
+            <circle className="circuit-node" key={index} cx={x} cy={y} r="3" />
           ))}
+          <circle className="circuit-particle" r="3">
+            <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#circuit-frontend" /></animateMotion>
+          </circle>
+          <circle className="circuit-particle" r="3">
+            <animateMotion dur="5.8s" begin="-2s" repeatCount="indefinite"><mpath href="#circuit-backend" /></animateMotion>
+          </circle>
+          <circle className="circuit-particle" r="3">
+            <animateMotion dur="6.2s" begin="-1.5s" repeatCount="indefinite"><mpath href="#circuit-commerce" /></animateMotion>
+          </circle>
+          <circle className="circuit-particle" r="3">
+            <animateMotion dur="5.5s" begin="-3s" repeatCount="indefinite"><mpath href="#circuit-experience" /></animateMotion>
+          </circle>
         </svg>
 
         <div className="tech-core">
-          <div className="core-platform">
-            <Cpu size={40} strokeWidth={1.4} />
+          <div className="core-platform-wrap">
+            <div className="core-orbit" />
+            <div className="core-platform"><Cpu size={34} strokeWidth={1.5} /></div>
           </div>
           <div className="core-label">DEEPANSHU SONI</div>
           <div className="core-caption">DEVELOPER CORE / 2026</div>
         </div>
 
-        {technologies.map((item) => (
-          <TechnologyNode key={item.id} item={item} />
-        ))}
+        {technologies.map((item) => <TechnologyNode key={item.id} item={item} />)}
       </div>
 
       <div className="tech-bottom">
-        <div className="tech-bottom-label">
-          <Layers size={13} style={{ display: "inline", marginRight: 7 }} />
-          CONNECT WITH MY WORK
-        </div>
-
+        <div className="tech-bottom-label"><Layers size={13} /> CONNECT WITH MY WORK</div>
         <div className="tech-bottom-links">
-          <a
-            href="https://github.com/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Code2 /> GitHub <ArrowUpRight />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://www.linkedin.com/in/deepsoni4u/" target="_blank" rel="noopener noreferrer">
             <Globe /> LinkedIn <ArrowUpRight />
           </a>
-
           <a href="mailto:hello@deepanshusoni.in">
-            <Terminal /> Email <ArrowUpRight />
+            <Mail /> Email <ArrowUpRight />
           </a>
         </div>
-
-        <div className="tech-bottom-note">
-          DESIGNED & DEVELOPED WITH PRECISION.
-        </div>
+        <div className="tech-bottom-note">DESIGNED & DEVELOPED WITH PRECISION.</div>
       </div>
     </section>
   );
