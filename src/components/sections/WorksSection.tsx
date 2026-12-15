@@ -1,96 +1,97 @@
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Challenge
+                  </h4>
 
-"use client";
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    {selectedProject.challenge}
+                  </p>
+                </div>
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  Download,
-  Layers,
-  X,
-} from "lucide-react";
+                {/* Outcome */}
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Solution &amp; Outcome
+                  </h4>
 
-import {
-  PROJECT_CATEGORIES,
-  PROJECTS,
-  type ProjectCategory,
-  type ProjectItem,
-} from "@/data/portfolio";
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    {selectedProject.outcome}
+                  </p>
+                </div>
 
-import { SectionHeading } from "@/components/ui/Reveal";
-import TiltCard from "@/components/ui/TiltCard";
+                {/* Features */}
+                <div>
+                  <h4 className="mb-2.5 text-sm font-semibold text-white">
+                    Key Deliverables
+                  </h4>
 
-type TrailItem = { id: number; x: number; y: number; src: string };
+                  <ul className="space-y-2">
+                    {selectedProject.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2.5 text-sm text-slate-300"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
 
-function PhotoTrail({ src }: { src: string }) {
-  const [items, setItems] = useState<TrailItem[]>([]);
-  const lastSpawn = useRef(0);
-  const nextId = useRef(0);
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
-    const now = performance.now();
-    if (now - lastSpawn.current < 95) return;
-    lastSpawn.current = now;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const item: TrailItem = {
-      id: nextId.current++,
-      x: event.clientX - bounds.left,
-      y: event.clientY - bounds.top,
-      src,
-    };
-    setItems((current) => [...current.slice(-4), item]);
-  };
+                {/* Tech Stack */}
+                <div>
+                  <h4 className="mb-2 text-sm font-semibold text-white">
+                    Tech Stack
+                  </h4>
 
-  const removeItem = (id: number) =>
-    setItems((current) => current.filter((item) => item.id !== id));
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-cyan-200"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-  return (
-    <div
-      aria-hidden="true"
-      onPointerMove={handlePointerMove}
-      className="photo-trail-layer pointer-events-none absolute inset-0 z-[2] hidden overflow-hidden md:block"
-    >
-      {items.map((item) => (
-        <span
-          key={item.id}
-          className="photo-trail-item"
-          style={{ left: item.x, top: item.y }}
-          onAnimationEnd={() => removeItem(item.id)}
-        >
-          <Image src={item.src} alt="" fill unoptimized sizes="112px" className="object-cover" />
-        </span>
-      ))}
-    </div>
+                {/* Modal Buttons */}
+                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-slate-300"
+                  >
+                    Close
+                  </button>
+
+                  {selectedProject.downloadUrl && (
+                    <a
+                      href={selectedProject.downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/15 px-4 py-2.5 text-sm font-semibold text-cyan-200"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download Plugin (.zip)
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={scrollToContact}
+                    className="rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-slate-950"
+                  >
+                    Build a Similar Project
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 }
-
-type DatabaseProject = {
-  id: string;
-  title: string;
-  payload: Record<string, unknown> | null;
-  sort_order?: number | null;
-};
-
-const validCategories: ProjectCategory[] = [
-  "Business Website",
-  "WooCommerce Store",
-  "Corporate Website",
-  "Landing Page",
-  "WordPress Plugin",
-];
-
-function mapDatabaseProject(item: DatabaseProject): ProjectItem {
-  const p = item.payload ?? {};
-
-  const getString = (key: string, fallback: string) =>
-    typeof p[key] === "string" && p[key]
-      ? (p[key] as string)
-      : fallback;
-
-  const categoryValue = getString(
-    "category",
-    "Business Website"
-  );
