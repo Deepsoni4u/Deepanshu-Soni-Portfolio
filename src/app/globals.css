@@ -22,30 +22,13 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-img, video, canvas, svg {
-  max-width: 100%;
-}
-
-body {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: clip;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
   selection-background-color: rgba(34, 211, 238, 0.25);
 }
 
@@ -146,20 +129,102 @@ body {
 }
 
 
-/* Mobile viewport safety: prevent accidental horizontal page overflow */
-@media (max-width: 767px) {
-  html,
-  body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
+/* Responsive foundation: prevent flex/grid children and media from widening the viewport. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+}
+
+main,
+section,
+header,
+footer,
+nav,
+article,
+aside {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+input,
+textarea,
+select,
+button {
+  max-width: 100%;
+}
+
+p,
+a,
+h1,
+h2,
+h3,
+h4,
+li,
+span {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 639px) {
+  /* Keep small-screen typography and controls within the viewport. */
+  section {
+    scroll-margin-top: 5.5rem;
   }
 
-  #__next,
-  body > div {
-    width: 100%;
-    max-width: 100%;
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Three-column metrics remain readable without forcing a wider flex row. */
+  #home .grid.grid-cols-3 {
     min-width: 0;
-    overflow-x: clip;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  #home .grid.grid-cols-3 > div {
+    min-width: 0;
+  }
+
+  #home .grid.grid-cols-3 p:last-child {
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  /* Prevent long contact details and labels from stretching cards. */
+  a,
+  p {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
