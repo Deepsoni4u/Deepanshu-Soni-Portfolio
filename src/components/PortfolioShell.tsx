@@ -40,7 +40,9 @@ export default function PortfolioShell() {
         <HeroSection />
         <ScrollReveal><AboutSection /></ScrollReveal>
         <ScrollReveal delay={50}><ToolsSection /></ScrollReveal>
-        <ScrollReveal delay={30}><WorksSection /></ScrollReveal>
+        <ScrollReveal delay={30}>
+  <WorksSection />
+</ScrollReveal>
 
         {/* Certificates Section */}
         <ScrollReveal delay={50}><CertificatesSection /></ScrollReveal>
