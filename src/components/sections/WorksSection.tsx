@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -137,47 +137,6 @@ function mapDatabaseProject(item: DatabaseProject): ProjectItem {
     features,
     downloadUrl: getString("downloadUrl", ""),
   };
-}
-
-type TrailStamp = { id: number; x: number; y: number };
-
-function ProjectPhotoTrail({ image, title }: { image: string; title: string }) {
-  const [stamps, setStamps] = useState<TrailStamp[]>([]);
-  const lastPoint = useRef({ x: -1000, y: -1000, time: 0 });
-  const nextId = useRef(0);
-
-  const addStamp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.buttons !== 0) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    const y = event.clientY - bounds.top;
-    const now = Date.now();
-    const dx = x - lastPoint.current.x;
-    const dy = y - lastPoint.current.y;
-    if (dx * dx + dy * dy < 2500 || now - lastPoint.current.time < 90) return;
-    lastPoint.current = { x, y, time: now };
-    const stamp = { id: nextId.current++, x, y };
-    setStamps((current) => [...current.slice(-3), stamp]);
-  };
-
-  return (
-    <div
-      aria-hidden="true"
-      className="project-photo-trail absolute inset-0 z-[3] overflow-hidden"
-      onPointerMove={addStamp}
-      onPointerDown={addStamp}
-    >
-      {stamps.map((stamp) => (
-        <span
-          key={stamp.id}
-          className="project-photo-trail__stamp"
-          style={{ left: stamp.x, top: stamp.y }}
-        >
-          <Image src={image} alt={title} fill unoptimized sizes="120px" className="object-cover" />
-        </span>
-      ))}
-    </div>
-  );
 }
 
 export default function WorksSection() {
@@ -349,7 +308,7 @@ export default function WorksSection() {
                       </span>
                     </div>
 
-                    <div className="group relative aspect-[16/10] w-full overflow-hidden">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -363,19 +322,6 @@ export default function WorksSection() {
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b14]/75 via-transparent to-transparent"
                       />
-
-                      <ProjectPhotoTrail image={project.image} title={project.title} />
-
-                      {/* Lightweight glass-shard hover treatment */}
-                      <div aria-hidden="true" className="glass-shatter pointer-events-none absolute inset-0 overflow-hidden">
-                        <span className="glass-shard glass-shard-1" />
-                        <span className="glass-shard glass-shard-2" />
-                        <span className="glass-shard glass-shard-3" />
-                        <span className="glass-shard glass-shard-4" />
-                        <span className="glass-shard glass-shard-5" />
-                        <span className="glass-shard glass-shard-6" />
-                        <span className="glass-shatter-flash" />
-                      </div>
                     </div>
                   </div>
 
