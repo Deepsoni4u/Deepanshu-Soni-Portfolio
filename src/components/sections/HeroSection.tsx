@@ -10,6 +10,20 @@ import { CONTACT_INFO, HERO_MARQUEE_TAGS } from "@/data/portfolio";
 
 let portfolioAudioContext: AudioContext | null = null;
 
+// Desktop-only magnetic movement. Touch users keep the normal, stable controls.
+function handleMagneticMove(event: React.MouseEvent<HTMLElement>) {
+  if (window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
+  const element = event.currentTarget;
+  const bounds = element.getBoundingClientRect();
+  const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
+  const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
+  element.style.transform = `translate3d(${x * 7}px, ${y * 6}px, 0)`;
+}
+
+function resetMagnetic(event: React.MouseEvent<HTMLElement>) {
+  event.currentTarget.style.transform = "translate3d(0, 0, 0)";
+}
+
 function playPortfolioTone(frequency: number, duration = 0.1, volume = 0.025) {
   if (typeof window === "undefined") return;
   try {
@@ -87,7 +101,17 @@ export default function HeroSection() {
       />
       <div aria-hidden="true" className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60" />
 
-      <div className="relative mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Lightweight animated wave layers behind the hero content. */}
+      <div aria-hidden="true" className="hero-wave-layer pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden">
+        <svg className="hero-wave hero-wave-one" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0,120 C180,190 360,45 540,105 C720,165 900,210 1080,120 C1260,30 1350,75 1440,110 L1440,220 L0,220 Z" />
+        </svg>
+        <svg className="hero-wave hero-wave-two" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0,145 C200,75 340,190 560,130 C780,70 930,55 1120,135 C1280,200 1360,145 1440,120 L1440,220 L0,220 Z" />
+        </svg>
+      </div>
+
+      <div className="relative z-[1] mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Hero Copy */}
           <div className="min-w-0 lg:col-span-7">
@@ -147,7 +171,9 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={scrollToContact}
-                className="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_32px_rgba(34,211,238,0.4)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_42px_rgba(34,211,238,0.6)]"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={resetMagnetic}
+                className="group inline-flex will-change-transform items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_32px_rgba(34,211,238,0.4)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_42px_rgba(34,211,238,0.6)]"
               >
                 <span>Contact Me</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -156,7 +182,9 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-white/[0.08]"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={resetMagnetic}
+                className="inline-flex will-change-transform items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-white/[0.08]"
               >
                 <FileText className="h-4 w-4 text-cyan-300" />
                 <span>My Resume</span>
@@ -165,7 +193,9 @@ export default function HeroSection() {
               <a
                 href="/Deepanshu-Soni-CV.pdf"
                 download="Deepanshu-Soni-CV.pdf"
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={resetMagnetic}
+                className="inline-flex will-change-transform items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
               >
                 <Download className="h-4 w-4" />
                 <span>Download CV</span>
