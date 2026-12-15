@@ -6,7 +6,6 @@ import {
   BriefcaseBusiness,
   Cloud,
   Code2,
-  Cpu,
   Database,
   Globe,
   Layers,
@@ -238,57 +237,98 @@ export default function TechOrbitSection() {
           z-index: 5;
           top: 49%;
           left: 50%;
-          width: 190px;
+          width: 270px;
           text-align: center;
           transform: translate(-50%, -50%);
           pointer-events: none;
         }
         .core-platform-wrap {
           position: relative;
-          width: 142px;
-          height: 124px;
-          margin: 0 auto 4px;
+          width: 250px;
+          height: 232px;
+          margin: 0 auto 2px;
           display: grid;
-          place-items: center;
-          filter: drop-shadow(0 0 19px rgba(114,255,240,.22));
+          place-items: start center;
+          filter: drop-shadow(0 0 22px rgba(76,224,255,.2));
         }
-        .core-platform {
-          position: relative;
-          display: grid;
-          place-items: center;
-          width: 78px;
-          height: 78px;
-          transform: rotate(45deg);
-          border: 1px solid rgba(140,255,247,.95);
-          background: linear-gradient(145deg, #205c65, #0b202b 58%, #102c40);
-          box-shadow: 8px 8px 0 rgba(5,23,31,.95), 14px 14px 0 rgba(4,13,22,.76), 0 0 24px rgba(114,255,240,.65), inset 0 0 24px rgba(114,255,240,.3);
-          animation: coreFloat 4.5s ease-in-out infinite;
+        .holo-beam {
+          position: absolute;
+          z-index: 0;
+          left: 50%;
+          top: 104px;
+          width: 156px;
+          height: 104px;
+          transform: translateX(-50%);
+          background: linear-gradient(to top, rgba(71,232,255,.22), rgba(71,232,255,.08) 48%, transparent);
+          clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+          filter: blur(5px);
+          animation: beamPulse 3s ease-in-out infinite;
         }
-        .core-platform::before, .core-platform::after {
+        .holo-globe {
+          position: absolute;
+          z-index: 2;
+          top: 0;
+          left: 50%;
+          width: 176px;
+          height: 176px;
+          transform: translateX(-50%);
+          overflow: visible;
+          filter: drop-shadow(0 0 8px rgba(91,236,255,.9)) drop-shadow(0 0 24px rgba(45,191,255,.48));
+          animation: globeHover 5s ease-in-out infinite;
+        }
+        .holo-globe .globe-shell { fill: rgba(20,174,220,.055); stroke: rgba(137,248,255,.95); stroke-width: 1.15; }
+        .holo-globe .globe-grid { fill: none; stroke: rgba(117,236,255,.66); stroke-width: .8; }
+        .holo-globe .globe-grid-soft { fill: none; stroke: rgba(117,236,255,.3); stroke-width: .65; }
+        .holo-globe .globe-land { fill: rgba(112,232,255,.2); stroke: rgba(159,250,255,.82); stroke-width: .75; }
+        .holo-globe .globe-scan { stroke: #e0ffff; stroke-width: 1.2; opacity: .7; filter: drop-shadow(0 0 4px #75efff); }
+        .holo-globe .globe-spin { transform-origin: 88px 88px; animation: globeSpin 18s linear infinite; }
+        .holo-globe .globe-pulse { transform-origin: 88px 88px; animation: globePulse 3.4s ease-in-out infinite; }
+        .projector-base {
+          position: absolute;
+          z-index: 3;
+          left: 50%;
+          bottom: 4px;
+          width: 116px;
+          height: 34px;
+          transform: translateX(-50%);
+          border: 1px solid rgba(126,246,255,.8);
+          border-radius: 50%;
+          background: radial-gradient(ellipse at 50% 22%, #b8ffff 0%, #39d9f4 13%, #11647b 34%, #071923 69%, #030910 100%);
+          box-shadow: 0 7px 0 #06121c, 0 11px 20px rgba(0,0,0,.65), 0 0 24px rgba(54,220,255,.65), inset 0 2px 7px rgba(205,255,255,.8);
+        }
+        .projector-base::before {
           content: "";
           position: absolute;
-          inset: 9px;
-          border: 1px solid rgba(164,255,248,.65);
-        }
-        .core-platform::after {
-          inset: -13px;
-          border-style: dashed;
-          border-color: rgba(114,255,240,.36);
-          animation: coreRing 18s linear infinite;
-        }
-        .core-platform svg {
-          transform: rotate(-45deg);
-          color: #c5fffa;
-          filter: drop-shadow(0 0 8px #72fff0);
-        }
-        .core-orbit {
-          position: absolute;
-          width: 128px;
-          height: 76px;
-          border: 1px solid rgba(114,255,240,.25);
-          transform: rotate(-28deg) skewX(-18deg);
+          inset: 5px 13px 11px;
+          border: 1px solid rgba(173,255,255,.55);
           border-radius: 50%;
+          box-shadow: 0 0 12px rgba(106,238,255,.6);
         }
+        .projector-base::after {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: -5px;
+          width: 36px;
+          height: 10px;
+          transform: translateX(-50%);
+          border-radius: 50%;
+          background: #a8ffff;
+          box-shadow: 0 0 12px #67edff, 0 0 28px #38cfff;
+        }
+        .projector-rings {
+          position: absolute;
+          z-index: 1;
+          left: 50%;
+          bottom: 7px;
+          width: 170px;
+          height: 34px;
+          transform: translateX(-50%);
+          border: 1px solid rgba(101,234,255,.55);
+          border-radius: 50%;
+          animation: projectorRipple 3s ease-out infinite;
+        }
+        .projector-rings.ring-two { animation-delay: 1.5s; }
         .core-label {
           color: #f2ffff;
           font-size: 11px;
@@ -401,8 +441,11 @@ export default function TechOrbitSection() {
         .tech-bottom-links svg { width: 13px; height: 13px; }
         .tech-bottom-note { color: #5e6b7b; font-size: 8px; letter-spacing: .4px; text-align: right; }
         @keyframes circuitFlow { to { stroke-dashoffset: -192; } }
-        @keyframes coreFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-        @keyframes coreRing { to { rotate: 360deg; } }
+        @keyframes globeSpin { to { transform: rotate(360deg); } }
+        @keyframes globeHover { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+        @keyframes globePulse { 0%,100% { opacity: .78; } 50% { opacity: 1; } }
+        @keyframes beamPulse { 0%,100% { opacity: .55; transform: translateX(-50%) scaleX(.88); } 50% { opacity: 1; transform: translateX(-50%) scaleX(1.08); } }
+        @keyframes projectorRipple { 0% { opacity: .75; transform: translateX(-50%) scale(.72); } 100% { opacity: 0; transform: translateX(-50%) scale(1.35); } }
         @keyframes objectFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
         @keyframes techPulse { 50% { opacity: .35; } }
 
@@ -439,8 +482,11 @@ export default function TechOrbitSection() {
             margin: 0 auto 7px;
             transform: none;
           }
-          .core-platform-wrap { height: 108px; }
-          .core-platform { width: 68px; height: 68px; }
+          .core-platform-wrap { width: 220px; height: 205px; }
+          .holo-globe { width: 150px; height: 150px; }
+          .holo-beam { top: 88px; height: 94px; width: 135px; }
+          .projector-base { width: 100px; height: 30px; }
+          .projector-rings { width: 145px; }
           .tech-node { position: relative; inset: auto; width: 100%; min-width: 0; }
           .node-object { width: 62px; height: 54px; margin-bottom: 10px; animation: none; }
           .node-card { padding: 12px 10px; transform: none; }
@@ -517,9 +563,38 @@ export default function TechOrbitSection() {
         </svg>
 
         <div className="tech-core">
-          <div className="core-platform-wrap">
-            <div className="core-orbit" />
-            <div className="core-platform"><Cpu size={34} strokeWidth={1.5} /></div>
+          <div className="core-platform-wrap" aria-label="Animated holographic globe projector">
+            <div className="holo-beam" />
+            <svg className="holo-globe" viewBox="0 0 176 176" role="img" aria-label="Animated wireframe globe">
+              <defs>
+                <clipPath id="holo-globe-clip"><circle cx="88" cy="88" r="64" /></clipPath>
+                <radialGradient id="holo-globe-fill" cx="38%" cy="28%" r="75%">
+                  <stop offset="0%" stopColor="#8ff8ff" stopOpacity=".24" />
+                  <stop offset="65%" stopColor="#1bb8e8" stopOpacity=".07" />
+                  <stop offset="100%" stopColor="#0b6d9c" stopOpacity=".02" />
+                </radialGradient>
+              </defs>
+              <circle className="globe-pulse" cx="88" cy="88" r="70" fill="none" stroke="rgba(105,239,255,.24)" strokeWidth=".8" strokeDasharray="2 5" />
+              <circle className="globe-shell" cx="88" cy="88" r="64" fill="url(#holo-globe-fill)" />
+              <g clipPath="url(#holo-globe-clip)">
+                <g className="globe-spin">
+                  <ellipse className="globe-grid" cx="88" cy="88" rx="25" ry="64" />
+                  <ellipse className="globe-grid" cx="88" cy="88" rx="47" ry="64" />
+                  <ellipse className="globe-grid-soft" cx="88" cy="88" rx="61" ry="64" />
+                  <ellipse className="globe-grid" cx="88" cy="88" rx="64" ry="22" />
+                  <ellipse className="globe-grid" cx="88" cy="88" rx="64" ry="43" />
+                  <path className="globe-grid-soft" d="M24 88H152 M31 56H145 M31 120H145" />
+                  <path className="globe-land" d="M48 48l9-9 13 3 6 9-5 8-11 2-4 10-9-4-5-11z M88 38l12-7 15 5 5 11-8 8-2 13-9 5-7-8-10-4 2-12z M99 91l13-8 13 5 5 13-8 8-3 15-12 7-9-11 2-13-7-7z M53 105l10-7 12 5 4 10-7 9-10-3-8-7z" />
+                </g>
+                <path className="globe-scan" d="M25 74 Q88 62 151 74" />
+                <path d="M26 108 Q88 119 150 108" fill="none" stroke="rgba(104,235,255,.3)" strokeWidth=".8" />
+              </g>
+              <circle cx="88" cy="88" r="64" fill="none" stroke="#a8fbff" strokeOpacity=".9" strokeWidth="1.1" />
+              <circle cx="88" cy="88" r="68" fill="none" stroke="rgba(100,232,255,.42)" strokeWidth=".7" strokeDasharray="3 5" />
+            </svg>
+            <div className="projector-rings" />
+            <div className="projector-rings ring-two" />
+            <div className="projector-base" />
           </div>
           <div className="core-label">DEEPANSHU SONI</div>
           <div className="core-caption">DEVELOPER CORE / 2026</div>
