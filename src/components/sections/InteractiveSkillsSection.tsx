@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   Code2, Database, ShoppingBag, Layers3, Sparkles, Globe2,
   Braces, Smartphone, Zap, Palette, Terminal, Workflow,
@@ -82,6 +82,7 @@ function GeminiLines({ reduced }: { reduced: boolean }) {
   const p4 = useTransform(scrollYProgress, [0.15, 1], [0, 1]);
   const p5 = useTransform(scrollYProgress, [0.2, 1], [0, 1]);
   const values = [p1, p2, p3, p4, p5];
+  const fullyDrawn = useMotionValue(1);
   const strokes = ["#67e8f9", "#818cf8", "#c084fc", "#38bdf8", "#a5f3fc"];
 
   return (
@@ -104,7 +105,7 @@ function GeminiLines({ reduced }: { reduced: boolean }) {
               strokeWidth="2.2"
               strokeLinecap="round"
               filter="url(#gemini-glow)"
-              style={reduced ? { pathLength: 1 } : { pathLength: values[i] }}
+              style={{ pathLength: reduced ? fullyDrawn : values[i] }}
             />
           </g>
         ))}
