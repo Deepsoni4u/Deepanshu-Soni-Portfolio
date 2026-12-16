@@ -554,3 +554,66 @@ span {
     transition: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   READABILITY FINISH — restrained typography and contrast tuning
+   Keeps the existing Liquid Glass layout, colors and component behavior.
+   -------------------------------------------------------------------------- */
+.liquid-glass-theme main > section h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-shadow: 0 1px 14px rgba(34, 211, 238, 0.07);
+}
+
+.liquid-glass-theme main > section h3 {
+  font-size: clamp(1.02rem, 1.45vw, 1.25rem);
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+}
+
+/* Lift secondary copy slightly so it remains readable against dark glass. */
+.liquid-glass-theme main section :where(.text-gray-400, .text-slate-400, .text-zinc-400) {
+  color: #bdc8dc;
+}
+
+.liquid-glass-theme main section :where(.text-gray-500, .text-slate-500, .text-zinc-500) {
+  color: #aab8ce;
+}
+
+/* Give normal body copy a comfortable reading measure without enlarging tiny labels. */
+.liquid-glass-theme main section p:not(.text-xs):not([class*="text-[10px"]):not([class*="text-[11px"]) {
+  line-height: 1.72;
+}
+
+.liquid-glass-theme main section :where(.text-sm) {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+/* A little more room around section titles; no section order or content changes. */
+.liquid-glass-theme main > section h2 + p,
+.liquid-glass-theme main > section h2 + div > p {
+  margin-top: 0.8rem;
+}
+
+/* Preserve sharp preview images and keep their frame edges clean. */
+.liquid-glass-theme main section img {
+  image-rendering: auto;
+}
+
+@media (max-width: 767px) {
+  .liquid-glass-theme main > section h2 {
+    font-size: clamp(1.48rem, 5.4vw, 1.9rem);
+    line-height: 1.22;
+  }
+
+  .liquid-glass-theme main > section h3 {
+    font-size: 1.02rem;
+  }
+
+  .liquid-glass-theme main section :where(.text-sm) {
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+}
