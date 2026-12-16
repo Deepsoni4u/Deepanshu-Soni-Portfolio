@@ -31,7 +31,7 @@ export default function PortfolioShell() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#06070b] text-[#f4f6fb]">
+    <div className="liquid-glass-theme relative flex min-h-screen flex-col bg-[#06070b] text-[#f4f6fb]">
       <PageViewTracker />
       <Navbar />
 
