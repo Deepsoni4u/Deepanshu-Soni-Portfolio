@@ -6,7 +6,6 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import DeveloperTerminalSection from "@/components/sections/DeveloperTerminalSection";
 import CodeShowcaseSection from "@/components/sections/CodeShowcaseSection";
-import ParticleOrbSection from "@/components/sections/ParticleOrbSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ToolsSection from "@/components/sections/ToolsSection";
 import WorksSection from "@/components/sections/WorksSection";
@@ -41,7 +40,6 @@ export default function PortfolioShell() {
         <HeroSection />
         <DeveloperTerminalSection />
         <CodeShowcaseSection />
-        <ParticleOrbSection />
         <AboutSection />
         <ToolsSection />
         <WorksSection />
