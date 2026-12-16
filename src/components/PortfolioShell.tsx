@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -9,7 +8,6 @@ import DeveloperTerminalSection from "@/components/sections/DeveloperTerminalSec
 import CodeShowcaseSection from "@/components/sections/CodeShowcaseSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ToolsSection from "@/components/sections/ToolsSection";
-import InteractiveSkillsSection from "@/components/sections/InteractiveSkillsSection";
 import WorksSection from "@/components/sections/WorksSection";
 import CertificatesSection from "@/components/sections/CertificatesSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -48,7 +46,6 @@ export default function PortfolioShell() {
         <CodeShowcaseSection />
         <AboutSection />
         <ToolsSection />
-        <InteractiveSkillsSection />
         <WorksSection />
 
         {/* Certificates Section */}
