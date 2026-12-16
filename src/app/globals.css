@@ -732,3 +732,16 @@ span {
 @keyframes terminal-cursor-blink { to { visibility: hidden; } }
 @media (max-width: 700px) { .terminal-body { grid-template-columns: 1fr; gap: 22px; } .terminal-ascii { font-size: clamp(5px,1.65vw,9px); } .terminal-output-panel { min-height: 160px; padding: 12px; } .terminal-footer { font-size: 8px; letter-spacing: .06em; } }
 @media (prefers-reduced-motion: reduce) { .terminal-cursor { animation: none; opacity: 1; } .terminal-command-chip { transition: none; } }
+
+/* Code showcase: Aceternity-inspired syntax panel, styled for the portfolio. */
+.code-showcase-window {
+  border: 1px solid rgba(133, 173, 255, 0.2);
+  background: rgba(7, 11, 20, 0.88);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32), 0 0 35px rgba(56, 189, 248, 0.06);
+}
+.code-showcase-line { display: block; color: #d7e3f4; white-space: pre; }
+.code-showcase-line-number { display: inline-block; width: 2.6rem; padding-right: 1rem; color: #52627a; text-align: right; user-select: none; }
+@media (max-width: 640px) {
+  .code-showcase-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .code-showcase-window { border-radius: 1rem; }
+}
