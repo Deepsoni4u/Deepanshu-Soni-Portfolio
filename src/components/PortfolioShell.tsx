@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import DeveloperTerminalSection from "@/components/sections/DeveloperTerminalSection";
+import CodeShowcaseSection from "@/components/sections/CodeShowcaseSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ToolsSection from "@/components/sections/ToolsSection";
 import WorksSection from "@/components/sections/WorksSection";
@@ -43,6 +44,7 @@ export default function PortfolioShell() {
       <main className="relative z-10 flex-1">
         <HeroSection />
         <DeveloperTerminalSection />
+        <CodeShowcaseSection />
         <AboutSection />
         <ToolsSection />
         <WorksSection />
