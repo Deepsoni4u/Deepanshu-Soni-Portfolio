@@ -228,3 +228,166 @@ span {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   APPLE-INSPIRED LIQUID GLASS SYSTEM
+   Applied at the portfolio shell so every existing section keeps its content
+   and behavior while sharing one consistent visual language.
+   -------------------------------------------------------------------------- */
+
+.liquid-glass-theme {
+  --lg-glass: rgba(18, 22, 38, 0.56);
+  --lg-glass-strong: rgba(20, 25, 43, 0.76);
+  --lg-glass-border: rgba(220, 240, 255, 0.16);
+  --lg-glass-highlight: rgba(255, 255, 255, 0.34);
+  --lg-cyan: rgba(34, 211, 238, 0.16);
+  --lg-violet: rgba(139, 92, 246, 0.14);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(34, 211, 238, 0.085), transparent 34rem),
+    radial-gradient(ellipse at 88% 24%, rgba(139, 92, 246, 0.09), transparent 38rem),
+    #06070b;
+}
+
+.liquid-glass-theme main {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid-glass-theme main > section {
+  position: relative;
+}
+
+.liquid-glass-theme main > section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(72vw, 760px);
+  height: 360px;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(54, 130, 210, 0.055), transparent 68%);
+  filter: blur(26px);
+}
+
+.liquid-glass-theme .glass-panel,
+.liquid-glass-theme [class*="backdrop-blur"].rounded-2xl,
+.liquid-glass-theme [class*="backdrop-blur"].rounded-xl {
+  background: linear-gradient(145deg, rgba(255,255,255,0.095), rgba(255,255,255,0.025) 42%, rgba(34,211,238,0.035)) !important;
+  border-color: var(--lg-glass-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.19),
+    inset 0 -1px 0 rgba(255,255,255,0.035),
+    0 18px 55px rgba(0,0,0,0.22);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+
+.liquid-glass-theme .group.relative.h-full.overflow-hidden.rounded-2xl.border {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(34,211,238,0.12), transparent 46%),
+    radial-gradient(ellipse at 100% 100%, rgba(139,92,246,0.12), transparent 48%),
+    linear-gradient(145deg, rgba(255,255,255,0.105), rgba(255,255,255,0.025) 55%, rgba(10,14,28,0.68)) !important;
+  border: 1px solid rgba(220,240,255,0.19) !important;
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.24),
+    inset 1px 0 0 rgba(255,255,255,0.06),
+    0 22px 70px rgba(0,0,0,0.28);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  transition: border-color 260ms ease, box-shadow 260ms ease, background 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-glass-theme .group.relative.h-full.overflow-hidden.rounded-2xl.border:hover {
+    border-color: rgba(103,232,249,0.42) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.3),
+      0 26px 80px rgba(0,0,0,0.34),
+      0 0 36px rgba(34,211,238,0.075);
+  }
+}
+
+.liquid-glass-theme header nav {
+  background: linear-gradient(115deg, rgba(255,255,255,0.11), rgba(255,255,255,0.035) 55%, rgba(34,211,238,0.045)) !important;
+  border-color: rgba(220,240,255,0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 16px 48px rgba(0,0,0,0.24);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+
+.liquid-glass-theme header [class*="mt-2"][class*="rounded-2xl"] {
+  background: rgba(12,16,30,0.86) !important;
+  border-color: rgba(220,240,255,0.2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+
+.liquid-glass-theme input,
+.liquid-glass-theme textarea,
+.liquid-glass-theme select {
+  color: #f8fafc;
+  background: rgba(255,255,255,0.045);
+  border-color: rgba(220,240,255,0.17);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.liquid-glass-theme input:focus,
+.liquid-glass-theme textarea:focus,
+.liquid-glass-theme select:focus {
+  outline: none;
+  border-color: rgba(103,232,249,0.58);
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.09), 0 0 24px rgba(34,211,238,0.07);
+}
+
+.liquid-glass-theme button,
+.liquid-glass-theme a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.liquid-glass-theme button:focus-visible,
+.liquid-glass-theme a:focus-visible {
+  outline: 2px solid rgba(103,232,249,0.85);
+  outline-offset: 3px;
+}
+
+.liquid-glass-theme .fixed.inset-0[role="dialog"] > div {
+  border-color: rgba(220,240,255,0.22);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(34,211,238,0.12), transparent 55%),
+    linear-gradient(145deg, rgba(23,28,47,0.96), rgba(8,11,21,0.96)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 30px 100px rgba(0,0,0,0.55);
+  -webkit-backdrop-filter: blur(32px) saturate(155%);
+  backdrop-filter: blur(32px) saturate(155%);
+}
+
+.liquid-glass-theme footer {
+  border-color: rgba(220,240,255,0.1);
+}
+
+@media (max-width: 767px) {
+  .liquid-glass-theme .group.relative.h-full.overflow-hidden.rounded-2xl.border {
+    border-radius: 1.2rem;
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 14px 38px rgba(0,0,0,0.24);
+  }
+
+  .liquid-glass-theme header nav {
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-theme *,
+  .liquid-glass-theme *::before,
+  .liquid-glass-theme *::after {
+    scroll-behavior: auto !important;
+  }
+}
