@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  BadgeCheck,
   BriefcaseBusiness,
   ExternalLink,
   Globe2,
@@ -74,7 +73,7 @@ export default function LinkedInPresenceSection() {
           </p>
         </motion.div>
 
-        <div className="grid items-stretch gap-7 lg:grid-cols-[.82fr_1.18fr] lg:gap-8">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] lg:gap-9">
           <motion.aside
             initial={{ opacity: 0, x: -24, rotateY: 5 }}
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
@@ -101,7 +100,7 @@ export default function LinkedInPresenceSection() {
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <h3 className="text-2xl font-bold tracking-tight text-white">Deepanshu Soni</h3>
-                <BadgeCheck className="h-5 w-5 text-sky-300" />
+                <span className="rounded-full border border-sky-300/20 bg-sky-300/10 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-sky-200">Creator</span>
               </div>
               <p className="mt-2 text-sm font-medium leading-6 text-slate-200">
                 WordPress & CMS Developer | Elementor & WooCommerce | Shopify | Wix | Building Modern Web Experiences
@@ -143,7 +142,7 @@ export default function LinkedInPresenceSection() {
               <a href={profileUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-sky-300 transition hover:text-white">See all <ExternalLink className="h-3.5 w-3.5" /></a>
             </div>
 
-            <div className="grid gap-5 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6">
               {posts.map((post, index) => (
                 <motion.article
                   key={post.id}
@@ -151,13 +150,13 @@ export default function LinkedInPresenceSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.55, delay: index * 0.08 }}
-                  className={`min-w-0 overflow-hidden rounded-[1.6rem] border border-white/15 bg-white/[.045] p-3 shadow-[0_20px_60px_rgba(0,0,0,.28)] backdrop-blur-xl transition hover:border-sky-300/30 hover:bg-white/[.065] ${index === 2 ? "xl:col-span-2" : ""}`}
+                  className="mx-auto w-full max-w-[560px] min-w-0 overflow-hidden rounded-[1.6rem] border border-white/15 bg-gradient-to-br from-white/[.075] to-white/[.025] p-3 shadow-[0_20px_60px_rgba(0,0,0,.28)] backdrop-blur-xl transition hover:border-sky-300/30"
                 >
-                  <div className="mb-3 flex items-center justify-between px-1">
+                  <div className="mb-3 flex items-center justify-between gap-3 px-1">
                     <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[.18em] text-slate-300"><span className="h-1.5 w-1.5 rounded-full bg-sky-400" />{post.label}</span>
-                    <LinkedInMark className="h-7 w-7 rounded-lg text-xs" />
+                    <a href={`https://www.linkedin.com/feed/update/urn:li:share:${post.id}/`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-300 transition hover:text-white">Open post <ExternalLink className="h-3 w-3" /></a>
                   </div>
-                  <div className="overflow-hidden rounded-xl bg-white">
+                  <div className="mx-auto w-full max-w-[504px] overflow-hidden rounded-xl bg-white shadow-[0_8px_30px_rgba(0,0,0,.22)]">
                     <iframe
                       src={post.src}
                       title={`Deepanshu Soni LinkedIn post ${index + 1}`}
@@ -166,8 +165,8 @@ export default function LinkedInPresenceSection() {
                       frameBorder="0"
                       allowFullScreen
                       loading="lazy"
-                      className="block w-full max-w-full border-0"
-                      style={{ minHeight: `${post.height}px` }}
+                      className="block w-[504px] max-w-full border-0"
+                      style={{ width: "504px", maxWidth: "100%", minHeight: `${post.height}px` }}
                     />
                   </div>
                 </motion.article>
