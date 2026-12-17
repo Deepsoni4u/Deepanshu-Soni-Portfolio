@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolio";
 import { SocialIcon } from "@/components/ui/BrandIcons";
@@ -36,8 +37,16 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/#home" className="inline-flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 font-[family-name:var(--font-jakarta)] text-base font-extrabold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.35)]">
-                DS
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black shadow-[0_0_22px_rgba(34,211,238,0.14)]">
+                <Image
+                  src="/images/ds-logo.gif"
+                  alt=""
+                  aria-hidden="true"
+                  width={44}
+                  height={44}
+                  unoptimized
+                  className="h-full w-full object-cover"
+                />
               </span>
               <div>
                 <p className="font-[family-name:var(--font-jakarta)] text-base font-bold text-white">
