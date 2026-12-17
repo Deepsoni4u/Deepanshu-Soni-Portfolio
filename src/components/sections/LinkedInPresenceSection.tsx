@@ -76,7 +76,7 @@ export default function LinkedInPresenceSection() {
           </p>
         </motion.div>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(280px,0.78fr)_minmax(0,1.42fr)] lg:gap-8">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(270px,0.78fr)_minmax(0,1.72fr)] lg:gap-8">
           {/* Real LinkedIn profile card */}
           <motion.aside
             initial={{ opacity: 0, x: -22 }}
@@ -200,7 +200,7 @@ export default function LinkedInPresenceSection() {
               </a>
             </div>
 
-            <div className="grid gap-5">
+            <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {posts.map((post, index) => (
                 <motion.article
                   key={post.id}
@@ -208,7 +208,7 @@ export default function LinkedInPresenceSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.5, delay: index * 0.07 }}
-                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/12 bg-slate-950/55 p-3 shadow-[0_18px_50px_rgba(0,0,0,.25)] sm:p-4"
+                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/12 bg-slate-950/55 p-2.5 shadow-[0_18px_50px_rgba(0,0,0,.25)] sm:p-3"
                 >
                   <div className="mb-3 flex items-center justify-between">
                     <span className="text-[10px] font-bold tracking-[.18em] text-slate-300">{post.label}</span>
@@ -221,7 +221,7 @@ export default function LinkedInPresenceSection() {
                       Open post <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
-                  <div className="mx-auto w-full max-w-[504px] overflow-hidden rounded-xl bg-white">
+                  <div className="w-full overflow-hidden rounded-xl bg-white">
                     <iframe
                       src={post.src}
                       title={`Deepanshu Soni LinkedIn post ${index + 1}`}
@@ -231,7 +231,7 @@ export default function LinkedInPresenceSection() {
                       allowFullScreen
                       loading="lazy"
                       className="block w-full border-0"
-                      style={{ minHeight: `${post.height}px` }}
+                      style={{ height: "520px", minHeight: "520px" }}
                     />
                   </div>
                 </motion.article>
