@@ -33,6 +33,14 @@ export const metadata: Metadata = {
     "Next.js Developer",
   ],
   authors: [{ name: "Deepanshu Soni", url: "https://deepanshusoni.in" }],
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "256x256" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/icon.png", type: "image/png" }],
+  },
   openGraph: {
     title: "Deepanshu Soni | WordPress & Full-Stack Web Developer",
     description:
