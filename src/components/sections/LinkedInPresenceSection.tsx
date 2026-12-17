@@ -3,164 +3,177 @@
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  BadgeCheck,
+  BriefcaseBusiness,
   ExternalLink,
-  MessageCircle,
-  Share2,
-  ThumbsUp,
+  Globe2,
+  MapPin,
+  Sparkles,
 } from "lucide-react";
 
-const PROFILE_URL = "https://www.linkedin.com/in/deepsoni4u/";
+const profileUrl = "https://www.linkedin.com/in/deepsoni4u/";
 
-const POSTS = [
-  { number: "01", url: "https://lnkd.in/p/gs7bDCsG", accent: "from-cyan-400/20 via-sky-500/10 to-transparent" },
-  { number: "02", url: "https://lnkd.in/p/g8NXkWUU", accent: "from-violet-400/20 via-indigo-500/10 to-transparent" },
-  { number: "03", url: "https://lnkd.in/p/gSRks_8p", accent: "from-blue-400/20 via-cyan-500/10 to-transparent" },
+const posts = [
+  {
+    id: "7539189308553936896",
+    src: "https://www.linkedin.com/embed/feed/update/urn:li:share:7539189308553936896",
+    height: 661,
+    label: "LATEST POST · 01",
+  },
+  {
+    id: "7539269934338699264",
+    src: "https://www.linkedin.com/embed/feed/update/urn:li:share:7539269934338699264",
+    height: 640,
+    label: "LATEST POST · 02",
+  },
+  {
+    id: "7538994580923428865",
+    src: "https://www.linkedin.com/embed/feed/update/urn:li:share:7538994580923428865",
+    height: 682,
+    label: "LATEST POST · 03",
+  },
 ];
+
+function LinkedInMark({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-label="LinkedIn"
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0A66C2] text-lg font-black leading-none text-white shadow-[0_8px_26px_rgba(10,102,194,.32)] ${className}`}
+    >
+      in
+    </span>
+  );
+}
 
 export default function LinkedInPresenceSection() {
   return (
-    <section id="linkedin" className="relative isolate overflow-hidden py-20 sm:py-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[8%] top-24 h-64 w-64 rounded-full bg-sky-500/[0.08] blur-[100px]" />
-        <div className="absolute bottom-10 right-[8%] h-72 w-72 rounded-full bg-violet-500/[0.08] blur-[110px]" />
+    <section id="linkedin" className="relative isolate overflow-hidden py-20 sm:py-28">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute left-[8%] top-24 h-72 w-72 rounded-full bg-cyan-500/[0.09] blur-[110px]" />
+        <div className="absolute right-[4%] top-1/3 h-80 w-80 rounded-full bg-violet-500/[0.11] blur-[120px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/25 to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-300/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-200">
-            <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-[3px] bg-[#0a66c2] text-[10px] font-black leading-none text-white">in</span> Professional network
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
+          className="mx-auto mb-12 max-w-3xl text-center"
+        >
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#0A66C2]/30 bg-[#0A66C2]/10 px-4 py-2 text-[11px] font-bold tracking-[.22em] text-sky-200">
+            <LinkedInMark className="h-5 w-5 rounded-md text-[11px]" />
+            LINKEDIN PRESENCE
           </span>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Let&apos;s connect on <span className="bg-gradient-to-r from-sky-300 to-blue-500 bg-clip-text text-transparent">LinkedIn.</span>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Building in public. <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">Sharing the journey.</span>
           </h2>
-          <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-            Follow my journey, explore my professional updates, and let&apos;s build meaningful connections.
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+            Thoughts, projects, lessons and updates from my web development journey. Connect with me and explore my latest LinkedIn posts.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* 3D profile phone */}
-          <div className="mx-auto w-full max-w-[390px] [perspective:1400px]">
-            <motion.div
-              initial={{ opacity: 0, y: 28, rotateY: -13, rotateX: 5 }}
-              whileInView={{ opacity: 1, y: 0, rotateY: -9, rotateX: 3 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              whileHover={{ rotateY: 0, rotateX: 0, y: -6, scale: 1.015 }}
-              className="relative mx-auto w-[min(82vw,330px)] rounded-[2.7rem] border border-white/25 bg-gradient-to-br from-slate-200 via-slate-500 to-slate-300 p-[7px] shadow-[0_35px_100px_rgba(0,0,0,.58),0_0_55px_rgba(56,189,248,.12)] sm:w-[330px]"
-              style={{ transformStyle: "preserve-3d" }}
-            >
-              <div className="relative overflow-hidden rounded-[2.25rem] border border-slate-950/70 bg-[#0a1728]">
-                <div className="absolute left-1/2 top-2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-black/90" />
-                <div className="flex items-center justify-between px-6 pb-4 pt-4 text-[10px] font-semibold text-white/90">
-                  <span>9:41</span><span className="tracking-widest">▮ ▮ ▰</span>
-                </div>
-                <div className="border-b border-white/10 bg-gradient-to-br from-[#0b4775] via-[#0b3157] to-[#101d3c] px-5 pb-6 pt-5">
-                  <div className="mb-7 flex items-center justify-between text-white/80">
-                    <span className="text-xs tracking-[0.14em]">‹ &nbsp; PROFILE</span>
-                    <span className="text-lg">⌕ &nbsp; ⋮</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-full border-[3px] border-white/80 bg-gradient-to-br from-cyan-300 via-sky-500 to-indigo-600 text-xl font-black text-slate-950 shadow-lg">
-                      DS
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-[17px] font-bold leading-tight text-white">Deepanshu Soni</h3>
-                      <p className="mt-1 text-[10px] text-sky-100/80">WordPress &amp; Full-Stack Developer</p>
-                      <p className="mt-1 text-[10px] text-white/60">Meerut, Uttar Pradesh, India</p>
-                    </div>
-                  </div>
-                  <p className="mt-5 text-[11px] leading-5 text-sky-50/90">
-                    Building modern websites, WooCommerce stores &amp; digital experiences.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-sky-300 px-4 py-1.5 text-[10px] font-bold text-slate-950">Open LinkedIn ↗</span>
-                    <span className="rounded-full border border-white/35 px-4 py-1.5 text-[10px] font-semibold text-white">Connect</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3 bg-[#0c1728] p-4">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-3">
-                    <p className="text-[10px] font-bold text-white">About</p>
-                    <p className="mt-2 text-[9px] leading-4 text-slate-300">
-                      3+ years of experience creating responsive, user-friendly web solutions with WordPress and modern web technologies.
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-3">
-                    <p className="text-[10px] font-bold text-white">Featured skills</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {["WordPress", "WooCommerce", "PHP", "Next.js", "Elementor"].map((skill) => (
-                        <span key={skill} className="rounded-full border border-sky-300/15 bg-sky-300/[0.07] px-2 py-1 text-[8px] text-sky-100">{skill}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <a href={PROFILE_URL} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#0a66c2] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#0877dc]">
-                    <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-[3px] bg-white/15 text-[10px] font-black leading-none text-white">in</span> View LinkedIn Profile <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+        <div className="grid items-stretch gap-7 lg:grid-cols-[.82fr_1.18fr] lg:gap-8">
+          <motion.aside
+            initial={{ opacity: 0, x: -24, rotateY: 5 }}
+            whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+            whileHover={{ y: -5 }}
+            className="group relative overflow-hidden rounded-[2rem] border border-white/15 bg-slate-950/65 shadow-[0_28px_90px_rgba(0,0,0,.42)] backdrop-blur-2xl"
+          >
+            <div className="relative h-36 overflow-hidden sm:h-44">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(34,211,238,.48),transparent_48%),radial-gradient(ellipse_at_85%_15%,rgba(139,92,246,.48),transparent_45%),linear-gradient(125deg,#071322,#10152c_55%,#07101e)]" />
+              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+              <div className="absolute bottom-5 left-6 flex items-center gap-2 text-[10px] font-semibold tracking-[.25em] text-cyan-100/80">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300" />
+                OPEN TO MEANINGFUL CONNECTIONS
               </div>
-              <div className="pointer-events-none absolute -bottom-5 left-1/2 h-8 w-3/4 -translate-x-1/2 rounded-full bg-sky-500/20 blur-2xl" />
-            </motion.div>
-            <p className="mt-8 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-              Interactive profile preview · Tap to visit LinkedIn
-            </p>
-          </div>
-
-          {/* Latest posts */}
-          <div>
-            <div className="mb-5 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">From my feed</p>
-                <h3 className="mt-2 text-2xl font-bold text-white">Latest LinkedIn Posts</h3>
-              </div>
-              <a href={PROFILE_URL} target="_blank" rel="noreferrer" className="hidden items-center gap-1 text-xs font-semibold text-sky-300 transition hover:text-white sm:inline-flex">
-                See profile <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="absolute right-6 top-5 rounded-full border border-white/20 bg-black/20 px-3 py-1 text-[10px] font-semibold tracking-widest text-white/80 backdrop-blur-xl">DS / 2026</div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-              {POSTS.map((post, index) => (
+            <div className="relative px-6 pb-7 sm:px-8">
+              <div className="-mt-12 flex items-end justify-between">
+                <div className="flex h-24 w-24 items-center justify-center rounded-[1.7rem] border-4 border-[#0b1020] bg-gradient-to-br from-cyan-300 via-blue-500 to-violet-600 text-3xl font-black text-white shadow-[0_12px_38px_rgba(34,211,238,.25)] sm:h-28 sm:w-28 sm:text-4xl">DS</div>
+                <LinkedInMark className="mb-2 h-11 w-11 rounded-2xl text-xl" />
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <h3 className="text-2xl font-bold tracking-tight text-white">Deepanshu Soni</h3>
+                <BadgeCheck className="h-5 w-5 text-sky-300" />
+              </div>
+              <p className="mt-2 text-sm font-medium leading-6 text-slate-200">
+                WordPress & CMS Developer | Elementor & WooCommerce | Shopify | Wix | Building Modern Web Experiences
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400">
+                <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-cyan-300" /> Modinagar, India</span>
+                <span className="inline-flex items-center gap-1.5"><Globe2 className="h-3.5 w-3.5 text-cyan-300" /> Portfolio & Web Development</span>
+              </div>
+
+              <div className="my-6 h-px bg-gradient-to-r from-cyan-300/30 via-white/10 to-transparent" />
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                  <BriefcaseBusiness className="mb-3 h-5 w-5 text-cyan-300" />
+                  <p className="text-lg font-bold text-white">3+ Years</p>
+                  <p className="mt-1 text-[11px] text-slate-400">Development experience</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                  <Sparkles className="mb-3 h-5 w-5 text-violet-300" />
+                  <p className="text-lg font-bold text-white">Web & CMS</p>
+                  <p className="mt-1 text-[11px] text-slate-400">Focused expertise</p>
+                </div>
+              </div>
+
+              <a href={profileUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0A66C2] to-[#1685e8] px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_34px_rgba(10,102,194,.25)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(10,102,194,.38)]">
+                View LinkedIn Profile <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <p className="mt-3 text-center text-[10px] text-slate-500">Let’s connect, collaborate and build something meaningful.</p>
+            </div>
+            <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/[.06] transition group-hover:ring-cyan-200/20" />
+          </motion.aside>
+
+          <div className="min-w-0">
+            <div className="mb-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold tracking-[.24em] text-cyan-300">FROM MY LINKEDIN FEED</p>
+                <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">Latest posts</h3>
+              </div>
+              <a href={profileUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-sky-300 transition hover:text-white">See all <ExternalLink className="h-3.5 w-3.5" /></a>
+            </div>
+
+            <div className="grid gap-5 xl:grid-cols-2">
+              {posts.map((post, index) => (
                 <motion.article
-                  key={post.number}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={post.id}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-4 shadow-[0_18px_55px_rgba(0,0,0,.2)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-sky-300/30 hover:bg-white/[0.055] sm:p-5"
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.55, delay: index * 0.08 }}
+                  className={`min-w-0 overflow-hidden rounded-[1.6rem] border border-white/15 bg-white/[.045] p-3 shadow-[0_20px_60px_rgba(0,0,0,.28)] backdrop-blur-xl transition hover:border-sky-300/30 hover:bg-white/[.065] ${index === 2 ? "xl:col-span-2" : ""}`}
                 >
-                  <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${post.accent} opacity-70`} />
-                  <div className="relative">
-                    <div className="flex items-center gap-3">
-                      <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-600 text-[11px] font-black text-slate-950">DS</div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-white">Deepanshu Soni</p>
-                        <p className="text-[10px] text-slate-400">LinkedIn update · Post {post.number}</p>
-                      </div>
-                      <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-[3px] bg-[#0a66c2] text-[10px] font-black leading-none text-white">in</span>
-                    </div>
-                    <div className="my-4 rounded-xl border border-white/10 bg-[#08111e]/65 p-4">
-                      <p className="text-sm font-semibold text-slate-100">A recent update from my professional journey.</p>
-                      <p className="mt-2 text-xs leading-5 text-slate-400">
-                        Open the original LinkedIn post to read the full update and join the conversation.
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                      <div className="flex items-center gap-3 text-[10px] text-slate-500">
-                        <span className="inline-flex items-center gap-1"><ThumbsUp className="h-3 w-3" /> Like</span>
-                        <span className="inline-flex items-center gap-1"><MessageCircle className="h-3 w-3" /> Comment</span>
-                        <span className="inline-flex items-center gap-1"><Share2 className="h-3 w-3" /> Share</span>
-                      </div>
-                      <a href={post.url} target="_blank" rel="noreferrer" aria-label={`Open LinkedIn post ${post.number}`} className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-300 transition group-hover:text-white">
-                        View post <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
+                  <div className="mb-3 flex items-center justify-between px-1">
+                    <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[.18em] text-slate-300"><span className="h-1.5 w-1.5 rounded-full bg-sky-400" />{post.label}</span>
+                    <LinkedInMark className="h-7 w-7 rounded-lg text-xs" />
+                  </div>
+                  <div className="overflow-hidden rounded-xl bg-white">
+                    <iframe
+                      src={post.src}
+                      title={`Deepanshu Soni LinkedIn post ${index + 1}`}
+                      height={post.height}
+                      width="504"
+                      frameBorder="0"
+                      allowFullScreen
+                      loading="lazy"
+                      className="block w-full max-w-full border-0"
+                      style={{ minHeight: `${post.height}px` }}
+                    />
                   </div>
                 </motion.article>
               ))}
             </div>
-            <a href={PROFILE_URL} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl border border-sky-300/25 bg-sky-300/[0.07] px-4 py-2.5 text-xs font-semibold text-sky-100 transition hover:border-sky-200/50 hover:bg-sky-300/15">
-              Follow me on LinkedIn <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <p className="mt-4 text-center text-[11px] leading-5 text-slate-500">Posts are embedded directly from LinkedIn. Their content and availability are controlled by LinkedIn.</p>
           </div>
         </div>
       </div>
