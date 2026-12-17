@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Sparkles } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { NAV_ITEMS } from "@/data/portfolio";
@@ -49,8 +50,17 @@ export default function Navbar() {
             href="/#home"
             className="group flex min-w-0 items-center gap-2 text-white focus:outline-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 font-[family-name:var(--font-jakarta)] text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.45)] transition-transform duration-300 group-hover:scale-105">
-              DS
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black shadow-[0_0_22px_rgba(34,211,238,0.16)] transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+              <Image
+                src="/images/ds-logo.gif"
+                alt=""
+                aria-hidden="true"
+                width={44}
+                height={44}
+                unoptimized
+                priority
+                className="h-full w-full object-cover"
+              />
             </span>
             <div className="min-w-0 leading-tight">
               <span className="block truncate font-[family-name:var(--font-jakarta)] text-[13px] font-bold tracking-tight text-white sm:text-base">
