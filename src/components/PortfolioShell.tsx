@@ -8,6 +8,7 @@ import DeveloperTerminalSection from "@/components/sections/DeveloperTerminalSec
 import CodeShowcaseSection from "@/components/sections/CodeShowcaseSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ToolsSection from "@/components/sections/ToolsSection";
+import LinkedInPresenceSection from "@/components/sections/LinkedInPresenceSection";
 import WorksSection from "@/components/sections/WorksSection";
 import CertificatesSection from "@/components/sections/CertificatesSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -42,6 +43,7 @@ export default function PortfolioShell() {
         <CodeShowcaseSection />
         <AboutSection />
         <ToolsSection />
+        <LinkedInPresenceSection />
         <WorksSection />
         <CertificatesSection />
         <ServicesSection />
