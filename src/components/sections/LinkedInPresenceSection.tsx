@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   ExternalLink,
-  Linkedin,
   MessageCircle,
   Share2,
   ThumbsUp,
@@ -29,7 +28,7 @@ export default function LinkedInPresenceSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-300/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-200">
-            <Linkedin className="h-3.5 w-3.5" /> Professional network
+            <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-[3px] bg-[#0a66c2] text-[10px] font-black leading-none text-white">in</span> Professional network
           </span>
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Let&apos;s connect on <span className="bg-gradient-to-r from-sky-300 to-blue-500 bg-clip-text text-transparent">LinkedIn.</span>
@@ -96,7 +95,7 @@ export default function LinkedInPresenceSection() {
                     </div>
                   </div>
                   <a href={PROFILE_URL} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#0a66c2] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#0877dc]">
-                    <Linkedin className="h-4 w-4" /> View LinkedIn Profile <ExternalLink className="h-3.5 w-3.5" />
+                    <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-[3px] bg-white/15 text-[10px] font-black leading-none text-white">in</span> View LinkedIn Profile <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -137,7 +136,7 @@ export default function LinkedInPresenceSection() {
                         <p className="text-xs font-bold text-white">Deepanshu Soni</p>
                         <p className="text-[10px] text-slate-400">LinkedIn update · Post {post.number}</p>
                       </div>
-                      <Linkedin className="h-4 w-4 text-sky-400" />
+                      <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-[3px] bg-[#0a66c2] text-[10px] font-black leading-none text-white">in</span>
                     </div>
                     <div className="my-4 rounded-xl border border-white/10 bg-[#08111e]/65 p-4">
                       <p className="text-sm font-semibold text-slate-100">A recent update from my professional journey.</p>
