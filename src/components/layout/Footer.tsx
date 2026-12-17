@@ -29,7 +29,7 @@ export default function Footer() {
           onClick={scrollToTop}
           aria-label="Back to top"
           title="Back to top"
-          className="fixed bottom-5 right-5 z-[60] inline-flex h-12 w-12 items-center justify-center rounded-full border border-cyan-300/35 bg-[#0b1220]/90 text-cyan-200 shadow-[0_8px_30px_rgba(0,0,0,0.4),0_0_22px_rgba(34,211,238,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 sm:bottom-7 sm:right-7"
+          className="fixed bottom-24 right-5 z-[60] inline-flex h-12 w-12 items-center justify-center rounded-full border border-cyan-300/35 bg-[#0b1220]/90 text-cyan-200 shadow-[0_8px_30px_rgba(0,0,0,0.4),0_0_22px_rgba(34,211,238,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 sm:bottom-24 sm:right-7"
         >
           <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
         </button>
