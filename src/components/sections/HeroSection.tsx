@@ -7,7 +7,6 @@ import { ArrowRight, Bot, Download, FileText, MapPin, Sparkles, Volume2, VolumeX
 import HeroCanvasWrapper from "@/components/three/HeroCanvasWrapper";
 const ResumeModal = dynamic(() => import("@/components/ui/ResumeModal"), { ssr: false });
 import { CONTACT_INFO, HERO_MARQUEE_TAGS } from "@/data/portfolio";
-import AnimatedSignature from "@/components/sections/AnimatedSignature";
 
 
 let portfolioAudioContext: AudioContext | null = null;
@@ -129,11 +128,6 @@ export default function HeroSection() {
               building high-performing business websites, WooCommerce eCommerce stores,
               conversion-driven landing pages, and custom CMS solutions.
             </p>
-
-            {/* Animated personal signature */}
-            <div className="mt-3 flex items-center">
-              <AnimatedSignature className="w-[min(100%,280px)] sm:w-[320px]" />
-            </div>
 
             {/* CTAs */}
             <div
